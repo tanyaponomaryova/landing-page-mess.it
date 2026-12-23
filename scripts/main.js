@@ -1,4 +1,4 @@
-﻿// Наклон тарифов. Чем меньше перспектива, тем заметнее объём.
+﻿// Наклон логотипа заставки и изображений тарифов. Чем меньше перспектива, тем заметнее объём.
 const TILT_X_DEG = 6;
 const TILT_Y_DEG = 8;
 const PERSPECTIVE_PX = 1000;
@@ -7,26 +7,26 @@ const tiltEnabled = window.matchMedia(
   '(hover: hover) and (prefers-reduced-motion: no-preference)'
 );
 
-document.querySelectorAll('.plan h3').forEach((title) => {
-  title.style.setProperty('--perspective', PERSPECTIVE_PX + 'px');
+document.querySelectorAll('.plan h3, .splash').forEach((area) => {
+  area.style.setProperty('--perspective', PERSPECTIVE_PX + 'px');
 
-  // Измеряем неподвижный заголовок, чтобы картинка не дрожала.
-  title.addEventListener('pointermove', (event) => {
+  // Измеряем неподвижную область, чтобы картинка не дрожала.
+  area.addEventListener('pointermove', (event) => {
     if (!tiltEnabled.matches || event.pointerType === 'touch') return;
-    const rect = title.getBoundingClientRect();
+    const rect = area.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
     const y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
-    title.style.setProperty('--tilt-x', -y * TILT_X_DEG + 'deg');
-    title.style.setProperty('--tilt-y', x * TILT_Y_DEG + 'deg');
+    area.style.setProperty('--tilt-x', -y * TILT_X_DEG + 'deg');
+    area.style.setProperty('--tilt-y', x * TILT_Y_DEG + 'deg');
   });
 
   function resetTilt() {
-    title.style.removeProperty('--tilt-x');
-    title.style.removeProperty('--tilt-y');
+    area.style.removeProperty('--tilt-x');
+    area.style.removeProperty('--tilt-y');
   }
 
-  title.addEventListener('pointerleave', resetTilt);
-  title.addEventListener('pointercancel', resetTilt);
+  area.addEventListener('pointerleave', resetTilt);
+  area.addEventListener('pointercancel', resetTilt);
 });
 
 // Высота зависит от самой длинной карточки в обоих разделах.

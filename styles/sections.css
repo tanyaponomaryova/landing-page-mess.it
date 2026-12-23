@@ -148,12 +148,12 @@ table:first-of-type td:first-child { background: url("../img/studio/glaze.webp")
 }
 .plan h3 { margin: -15rem -3.6rem 1rem; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .plan h3 img {
+  :is(.plan h3, .splash) > img {
     pointer-events: none;
     transform: perspective(var(--perspective, 1200px)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
     transition: transform .4s ease-out;
   }
-  .plan h3:hover img { transition-duration: .15s; }
+  :is(.plan h3, .splash):hover > img { transition-duration: .15s; }
 }
 .plan p { padding: 0 15.9rem 2.5rem 3.4rem; font-size: 1.65rem; line-height: 1; }
 .plan ul { margin: 2.5rem 3.4rem 0 10.4rem; font: 3.4rem/.95 var(--display); letter-spacing: normal; }
