@@ -596,17 +596,17 @@ figure::before {
     radial-gradient(circle var(--cut) at 65% 0, #000 96%, transparent),
     radial-gradient(circle var(--cut) at 65% 100%, #000 96%, transparent);
 }
-figure img {
+figure > img {
   position: absolute;
   left: 64%;
   top: 43%;
   transform: translateY(-50%);
   width: 35rem;
 }
-figure:nth-child(2) img {
+figure:nth-child(2) > img {
   width: 50rem;
 }
-figure:last-child img {
+figure:last-child > img {
   width: 40rem;
 }
 figcaption {
@@ -619,14 +619,14 @@ figcaption strong {
   display: block;
   font: 4.5rem/1 var(--display);
 }
-figcaption::before {
-  content: '';
+figcaption img {
   position: absolute;
   left: 0;
+  top: 0;
   width: 7rem;
   height: 7rem;
-  background: #d9d9d9;
-  border-radius: 50%;
+  object-fit: cover;
+  border-radius: 16%;
 }
 
 /* Завершающий блок и подвал */
