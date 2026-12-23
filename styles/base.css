@@ -1,13 +1,13 @@
 ﻿@font-face {
-  font-family: "TT Commons Pro Edu Variable";
-  src: url("../fonts/TTCommonsProEduVariable.ttf") format("truetype");
+  font-family: 'TT Commons Pro Edu Variable';
+  src: url('../fonts/TTCommonsProEduVariable.ttf') format('truetype');
   font-weight: 100 950;
   font-display: swap;
 }
 
 @font-face {
   font-family: Sexsmith;
-  src: url("../fonts/sexsmith.otf") format("opentype");
+  src: url('../fonts/sexsmith.otf') format('opentype');
   font-display: swap;
 }
 
@@ -15,16 +15,29 @@
   --paper: #ededed;
   --ink: #afafaf;
   --display: Sexsmith, Georgia, serif;
-  --body: "TT Commons Pro Edu Variable", Arial, sans-serif;
+  --body: 'TT Commons Pro Edu Variable', Arial, sans-serif;
   /* В исходном фрейме шириной 1920 px один rem равен 10 px. */
-  font-size: min(.52083333vw, 10px);
+  font-size: min(0.52083333vw, 10px);
 }
 
 /* Не прокручиваем всю страницу при открытии прямой ссылки на раздел. */
-:root:focus-within { scroll-behavior: smooth; }
+:root:focus-within {
+  scroll-behavior: smooth;
+}
 
-* { box-sizing: border-box; }
-body, h1, h2, h3, ul, p, figure, blockquote { margin: 0; }
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+ul,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
 body {
   max-width: 1920px;
   margin: auto;
@@ -33,17 +46,72 @@ body {
   font: 2.4rem/1.1 var(--body);
 }
 
-a { color: inherit; text-decoration: none; }
-a:hover, a:focus-visible { color: #806876; }
-:focus-visible { outline: 2px solid #956281; outline-offset: 3px; }
-img { display: block; width: 100%; height: auto; }
-ul { padding: 0; list-style: none; }
-h1, h2, h3 { font-family: var(--display); font-weight: normal; letter-spacing: normal; }
-h2 { text-align: center; font-size: 9.6rem; line-height: 1.24; }
-h2 img { display: inline-block; width: 1.14em; vertical-align: middle; }
-h3 { font-size: 6.9rem; line-height: .92; }
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover,
+a:focus-visible {
+  color: #806876;
+}
+:focus-visible {
+  outline: 2px solid #956281;
+  outline-offset: 3px;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: normal;
+  letter-spacing: normal;
+}
+h2 {
+  text-align: center;
+  font-size: 9.6rem;
+  line-height: 1.24;
+}
+h2 img {
+  display: inline-block;
+  width: 1.14em;
+  vertical-align: middle;
+}
+.heading-tile {
+  display: inline-block;
+  vertical-align: middle;
+}
+.heading-tile img {
+  display: block;
+  pointer-events: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .heading-tile img {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .heading-tile:hover img {
+    transform: translate(var(--slide-x, 0%), var(--slide-y, 0%))
+      rotate(var(--turn, 0deg));
+    transition-duration: 0.32s;
+  }
+}
+h3 {
+  font-size: 6.9rem;
+  line-height: 0.92;
+}
 
-.description { width: 53rem; margin-inline: auto; text-align: center; }
+.description {
+  width: 53rem;
+  margin-inline: auto;
+  text-align: center;
+}
 
 /* Заставка размывает только содержимое за логотипом. */
 .splash {
@@ -56,16 +124,31 @@ h3 { font-size: 6.9rem; line-height: .92; }
   height: 100%;
   max-width: none;
   max-height: none;
-  background: rgb(237 237 237 / 55%);
+  background: rgba(255, 255, 255, 0.55);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
-.splash[open] { display: grid; place-items: center; }
-.splash::backdrop { background: transparent; }
-.splash img { width: clamp(150px, 20vw, 320px); filter: brightness(.55); }
-html:has(.splash[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.splash[open] {
+  display: grid;
+  place-items: center;
+}
+.splash::backdrop {
+  background: transparent;
+}
+.splash img {
+  width: clamp(150px, 20vw, 320px);
+  filter: brightness(0) invert(1);
+}
+html:has(.splash[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
 
-.tagline { width: 46rem; font-size: 2.26rem; line-height: 1.02; }
+.tagline {
+  width: 46rem;
+  font-size: 2.26rem;
+  line-height: 1.02;
+}
 .cta {
   position: relative;
   display: grid;
@@ -77,8 +160,8 @@ html:has(.splash[open]) { overflow: hidden; scrollbar-gutter: stable; }
   height: 11.3rem;
   background: transparent;
   font: 6rem/1 var(--display);
-  letter-spacing: .04em;
-  transition: color .3s;
+  letter-spacing: 0.04em;
+  transition: color 0.3s;
 }
 .cta svg {
   position: absolute;
@@ -94,41 +177,28 @@ html:has(.splash[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 /* Совпадающие опорные точки позволяют плавно распрямить контур. */
 .notch {
-  d: var(--notch, path("M-18 0 C-13 0 -9 3 -9 8 S-5 16 0 16 S9 13 9 8 S13 0 18 0"));
-  transition: d .32s ease-in-out;
+  d: var(
+    --notch,
+    path('M-18 0 C-13 0 -9 3 -9 8 S-5 16 0 16 S9 13 9 8 S13 0 18 0')
+  );
+  transition: d 0.32s ease-in-out;
 }
 .cta:is(:hover, :focus-visible) {
   color: #806876;
-  --notch: path("M-18 0 C-13 0 -9 0 -9 0 S-5 0 0 0 S9 0 9 0 S13 0 18 0");
+  --notch: path('M-18 0 C-13 0 -9 0 -9 0 S-5 0 0 0 S9 0 9 0 S13 0 18 0');
 }
-@supports not (d: path("M0 0")) {
-  .cta svg { display: none; }
-  .cta { background: url("../img/shapes/button.svg") center / 100% 100% no-repeat; }
+@supports not (d: path('M0 0')) {
+  .cta svg {
+    display: none;
+  }
+  .cta {
+    background: url('../img/shapes/button.svg') center / 100% 100% no-repeat;
+  }
   .cta:is(:hover, :focus-visible) {
     background: none;
-    border-radius: .32em;
-    box-shadow: inset 0 0 0 .04em currentColor;
+    border-radius: 0.32em;
+    box-shadow: inset 0 0 0 0.04em currentColor;
   }
-}
-
-/* Выемки следуют за нижней границей текста при любом числе строк. */
-.ticket h3, .plan p { position: relative; }
-:is(.ticket h3, .plan p)::before,
-:is(.ticket h3, .plan p)::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  width: 3.6rem;
-  height: 1.8rem;
-  background: url("../img/shapes/notch.svg") center / 100% 100% no-repeat;
-}
-:is(.ticket h3, .plan p)::before {
-  left: 0;
-  transform: translate(-50%, 50%) rotate(90deg);
-}
-:is(.ticket h3, .plan p)::after {
-  right: 0;
-  transform: translate(50%, 50%) rotate(-90deg);
 }
 
 /* Общая карточка для сценариев и сообщества. */
@@ -137,11 +207,11 @@ html:has(.splash[open]) { overflow: hidden; scrollbar-gutter: stable; }
   flex-direction: column;
   flex: none;
   width: 50.3rem;
-  min-height: var(--ticket-height, 0px);
-  background: white;
   border-radius: 1rem;
 }
-.ticket h3 { padding: 2.6rem 2.8rem 2rem; }
+.ticket h3 {
+  padding: 2.6rem 2.8rem 2rem;
+}
 .ticket-copy {
   display: grid;
   flex: 1;
@@ -155,13 +225,26 @@ html:has(.splash[open]) { overflow: hidden; scrollbar-gutter: stable; }
   aspect-ratio: 1;
   margin: 0 -6.5% -9rem;
 }
-.ticket li::before { content: "– "; }
+.ticket li::before {
+  content: '– ';
+}
 
 /* Без JS карточки остаются доступными в горизонтальной ленте. */
-.strip { overflow-x: auto; }
-.track { display: flex; gap: var(--gap); align-items: center; user-select: none; }
-.track > * { flex: none; }
-.track img { pointer-events: none; }
+.strip {
+  overflow-x: auto;
+}
+.track {
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+  user-select: none;
+}
+.track > * {
+  flex: none;
+}
+.track img {
+  pointer-events: none;
+}
 
 /* Дополнительная высота секции задаёт путь прокрутки между карточками. */
 .strip.is-ready {
@@ -179,23 +262,39 @@ html:has(.splash[open]) { overflow: hidden; scrollbar-gutter: stable; }
   touch-action: pan-y pinch-zoom;
   cursor: grab;
 }
-.is-ready .track:active { cursor: grabbing; }
+.is-ready .track:active {
+  cursor: grabbing;
+}
 .is-ready .track > * {
   grid-area: 1 / 1;
   zoom: var(--fit, 1);
-  transform: translateX(calc(var(--offset) * (100% + var(--gap)))) scale(.9);
-  filter: blur(2px);
+  transform: translateX(calc(var(--offset) * (100% + var(--gap)))) scale(0.9);
 }
+.reviews.is-ready .track > :not([aria-current]) { filter: blur(2px); }
 .is-ready .track > [aria-current] {
   transform: none;
   filter: none;
 }
-.is-ready:focus-visible { outline: none; }
-.is-ready:focus-visible [aria-current] { outline: 2px solid #956281; outline-offset: 6px; }
+.is-ready:focus-visible {
+  outline: none;
+}
+.is-ready:focus-visible [aria-current] {
+  outline: 2px solid #956281;
+  outline-offset: 6px;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .is-ready .track > * { transition: transform .42s ease, filter .35s ease; }
+  .is-ready .track > * {
+    transition:
+      transform 0.42s ease,
+      filter 0.35s ease;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root:focus-within { scroll-behavior: auto; }
-  .cta, .notch { transition: none; }
+  :root:focus-within {
+    scroll-behavior: auto;
+  }
+  .cta,
+  .notch {
+    transition: none;
+  }
 }

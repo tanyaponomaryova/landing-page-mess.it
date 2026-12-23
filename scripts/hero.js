@@ -1,13 +1,13 @@
 ﻿// Расстояния — в ширинах плитки, время — в миллисекундах.
 const HERO = {
   radius: 10,
-  distance: 10,
+  distance: 1,
   rotation: 12,
   pushMs: 250,
-  holdMs: 800,
-  returnMs: 3000,
+  // Возврат начинается сразу после импульса, без паузы.
+  returnMs: 30000,
   fadeMs: 350,
-  colors: ['pink', 'purple', 'green', 'yellow', 'coral'],
+  colors: ['pink'],
 };
 
 // Схема Mess.it. Каждая буква A–X соответствует рисунку 01–24.
@@ -16,30 +16,41 @@ const logoLayout = [
   '.........................................UFNW........',
   '.........................................GDAS........',
   '.........................................BPVT........',
-  '........ORQ....................IEHK.........XM...KS..',
-  '........PAE...................ROUFNJ.......HVI.QLGD..',
-  '.......CBXT..................WEC.IJQG.....ANKP.SWTOVL',
+  '........ORQ....................IEHK.........XM.......',
+  '........PAE...................ROUFNJ.......HVI.QL....',
+  '.......CBXT..................WEC.IJQG.....ANKP.SW.OVL',
   '......MBURD.............XFHE.UF..HPJO...LTIMSRAWBNV..',
   '......CXDQG..KE........VJGAS.BX.IWMUP.....KOHNRCDF...',
   '.....QLTEXC.LTSG..ORM..DN.IJ.A..UPWBK.....FVHQ.MT....',
-  'NKUOGHEFLQI.CPSR.DJXABVW.EWH.AP...........NTJS.LVFBRK',
+  'NK..GHEFLQI.CPSR.DJXA.VW.EWH.AP...........NTJS.LVFBRK',
   'XMDIGCOQUUIETSFN.QGPH.JK.....OAWMBVC......DLRX.MVWN..',
   '.SGEORD.CAQTHPKB.F..X..IUJLM..QUPIHEL.....FBRG.TJD...',
-  '.XOVAKC.WNSMHAUPKD.J......TRS....GIQWL....NFEX.BV....',
+  '.XOVAKC.WNSMHAUP.D.J......TRS....GIQWL....NFEX.BV....',
   '.COEMS...HUN.FVGDWQ..JLTI.OAK.PBR..CX..E..XLTF.......',
   '..PNB....SA..VIQDU...HMOJ.GCKRWET.UDS.LA..XHFO.......',
   '...G.........KMN.BQRCVIPJWEB.GCUJWSR..IM.FANDK.......',
   '.............QHP......VLOTX..EMCNAT...H..LIDRVSW.....',
   '.............KPOBJQ..........FXGUE......TLUA.........',
-  '.............WIPR.............CQO......N.............',
+  '.............WIPR.............CQO....................',
   '.............MHGK....................................',
 ];
 
+// 404 использует тот же движок, что и логотип.
+function errorLayout() {
+  const four = ['.....###.', '....####.', '...#####.', '..###.##.', '.###..##.', '###...##.', '#########', '#########', '......##.', '......##.', '......##.'];
+  const zero = ['..#####..', '.#######.', '###...###', '###...###', '###...###', '###...###', '###...###', '###...###', '###...###', '.#######.', '..#####..'];
+  let seed = 404;
+  return four.map((row, i) => (row + '..' + zero[i] + '..' + row)
+    .replace(/#/g, () => String.fromCharCode(65 + (seed = seed * 31 % 997) % 24)));
+}
+
 function initMosaic(canvas) {
+  const layout = canvas.hasAttribute('data-error') ? errorLayout() : logoLayout;
+  canvas.style.aspectRatio = (layout[0].length + 4) + ' / ' + (layout.length + 4);
   const ctx = canvas.getContext('2d');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const columns = logoLayout[0].length + 4;
-  const rows = logoLayout.length + 4;
+  const columns = layout[0].length + 4;
+  const rows = layout.length + 4;
   const tiles = [];
   const sheets = HERO.colors.map((color) => {
     const sheet = new Image();
@@ -47,7 +58,7 @@ function initMosaic(canvas) {
     return sheet;
   });
 
-  logoLayout.forEach((row, y) => {
+  layout.forEach((row, y) => {
     [...row].forEach((letter, x) => {
       if (letter === '.') return;
       tiles.push({
@@ -58,34 +69,90 @@ function initMosaic(canvas) {
         previous: 0,
         changed: -Infinity,
         inside: false,
-        release: -Infinity,
+        impulse: -Infinity,
         dx: 0,
         dy: 0,
         angle: 0,
-        right: [],
-        below: [],
+        turn: 0,
+        x: x + 2.5,
+        y: y + 2.5,
+        target: {},
+        follow: { x: x + 2.5, y: y + 2.5, angle: 0 },
       });
     });
   });
 
-  // Проверяем только пары, которые могут сблизиться при полном смещении.
-  const neighbors = [];
-  const reach = 2 * HERO.distance + 2;
-  for (const [i, a] of tiles.entries()) {
-    for (const b of tiles.slice(i + 1)) {
-      if (Math.abs(b.homeX - a.homeX) > reach || b.homeY - a.homeY > reach)
-        continue;
-      neighbors.push({
-        a,
-        b,
-        sx: Math.sign(b.homeX - a.homeX),
-        sy: Math.sign(b.homeY - a.homeY),
-      });
+  // Для каждой пары фиксируем ось разделения один раз. Если между
+  // плитками уже есть цепочка соседей, отдельная проверка не нужна.
+  function buildAxis(key, limit) {
+    const horizontal = key === 'x';
+    const home = horizontal ? 'homeX' : 'homeY';
+    const cross = horizontal ? 'homeY' : 'homeX';
+    const order = [...tiles].sort((a, b) => a[home] - b[home]);
+    const links = new Map();
+
+    for (const tile of order) {
+      const earlier = [];
+      const covered = new Set();
+      for (let i = links.size - 1; i >= 0; i--) {
+        const other = order[i];
+        if (covered.has(other)) continue;
+        const along = tile[home] - other[home];
+        const across = Math.abs(tile[cross] - other[cross]);
+        if (along < across || (horizontal && along === across)) continue;
+        earlier.push(other);
+        covered.add(other);
+        for (const previous of links.get(other).covered) covered.add(previous);
+      }
+      links.set(tile, { earlier, covered });
+    }
+
+    return order.map((tile) => ({
+      tile,
+      earlier: links.get(tile).earlier,
+      limit,
+    }));
+  }
+
+  const horizontal = buildAxis('x', columns);
+  const vertical = buildAxis('y', rows);
+
+  // Соседи делят смещение. Обратный проход оставляет место до края
+  // холста, прямой устраняет даже малые пересечения в плотных рядах.
+  function separate(axis, key) {
+    for (let pass = 0; pass < 4; pass++) {
+      for (const { tile, earlier } of axis) {
+        for (const other of earlier) {
+          const overlap =
+            other.target[key] + other.half + tile.half - tile.target[key];
+          if (overlap <= 0) continue;
+          other.target[key] -= overlap / 2;
+          tile.target[key] += overlap / 2;
+        }
+      }
+    }
+
+    for (const { tile, limit } of axis) tile.max = limit - tile.half;
+    for (let i = axis.length - 1; i >= 0; i--) {
+      const { tile, earlier } = axis[i];
+      for (const other of earlier) {
+        other.max = Math.min(other.max, tile.max - tile.half - other.half);
+      }
+    }
+    for (const { tile, earlier } of axis) {
+      let min = tile.half;
+      for (const other of earlier) {
+        min = Math.max(min, other.target[key] + other.half + tile.half);
+      }
+      tile.target[key] = Math.min(tile.max, Math.max(min, tile.target[key]));
     }
   }
 
-  const byColumn = [...tiles].sort((a, b) => a.homeX - b.homeX);
   let pending = false;
+  let lastFrame = 0;
+  let lastMove = -Infinity;
+  let pointer = null;
+
   function refresh() {
     if (pending) return;
     pending = true;
@@ -99,53 +166,23 @@ function initMosaic(canvas) {
     refresh();
   }
 
-  // Движение рассчитывается от исходной сетки, чтобы плитка не дрожала
-  // и не меняла цвет снова под неподвижным курсором.
-  function pointAt(x, y) {
-    const now = performance.now();
-    for (const tile of tiles) {
-      const dx = tile.homeX - x;
-      const dy = tile.homeY - y;
-      const distance = Math.hypot(dx, dy);
-      if (distance >= HERO.radius) {
-        if (tile.inside) {
-          tile.inside = false;
-          tile.release = now + HERO.holdMs;
-        }
-        continue;
-      }
-
-      if (!tile.inside) {
-        tile.inside = true;
-        tile.previous = tile.color;
-        tile.color = (tile.color + 1) % sheets.length;
-        tile.changed = now;
-      }
-
-      const strength = 1 - distance / HERO.radius;
-      const direction = Math.atan2(dy, dx);
-      tile.from = { x: tile.dx, y: tile.dy, angle: tile.angle };
-      tile.to = {
-        x: Math.cos(direction) * HERO.distance * strength,
-        y: Math.sin(direction) * HERO.distance * strength,
-        angle:
-          (((tile.pattern % 2 ? 1 : -1) * HERO.rotation * Math.PI) / 180) *
-          strength,
-      };
-      tile.start = now;
-    }
+  // События мыши лишь обновляют координаты. Анимация идёт в своём
+  // ритме и не запускается заново при каждом движении указателя.
+  function move(event) {
+    const box = canvas.getBoundingClientRect();
+    const x = ((event.clientX - box.left) * columns) / box.width;
+    const y = ((event.clientY - box.top) * rows) / box.height;
+    if (pointer && pointer.x === x && pointer.y === y) return;
+    pointer = { x, y };
+    lastMove = performance.now();
     refresh();
   }
 
-  function move(event) {
-    const box = canvas.getBoundingClientRect();
-    pointAt(
-      ((event.clientX - box.left) * columns) / box.width,
-      ((event.clientY - box.top) * rows) / box.height
-    );
+  function leave() {
+    pointer = null;
+    for (const tile of tiles) tile.inside = false;
   }
 
-  const leave = () => pointAt(-Infinity, -Infinity);
   canvas.addEventListener('pointermove', move);
   canvas.addEventListener('pointerdown', move);
   canvas.addEventListener('pointerleave', leave);
@@ -155,76 +192,81 @@ function initMosaic(canvas) {
   });
   window.addEventListener('blur', leave);
 
-  function animate(tile, now) {
-    if (!tile.to) return false;
-    const push = Math.min(1, Math.max(0, now - tile.start) / HERO.pushMs);
-    const back = tile.inside
-      ? 0
-      : Math.min(1, Math.max(0, now - tile.release) / HERO.returnMs);
-    const ease = 1 - (1 - push) ** 3;
-    const amount = motion.matches ? 0 : 1 - back * back * (3 - 2 * back);
-    const { from, to } = tile;
-    tile.dx = (from.x + (to.x - from.x) * ease) * amount;
-    tile.dy = (from.y + (to.y - from.y) * ease) * amount;
-    tile.angle = (from.angle + (to.angle - from.angle) * ease) * amount;
-    if (back === 1) tile.to = null;
-    return push < 1 || (!tile.inside && back < 1);
+  function updateTargets(now) {
+    for (const tile of tiles) {
+      if (pointer) {
+        const dx = tile.homeX - pointer.x;
+        const dy = tile.homeY - pointer.y;
+        const distance = Math.hypot(dx, dy);
+        const inside = distance < HERO.radius;
+        if (inside && !tile.inside) {
+          tile.previous = tile.color;
+          tile.color = (tile.color + 1) % sheets.length;
+          tile.changed = now;
+        }
+        tile.inside = inside;
+        if (inside) {
+          // Мягкое ядро не даёт направлению скачком развернуться в центре.
+          const strength = (1 - distance / HERO.radius) ** 2;
+          const push =
+            (HERO.distance * strength) / Math.hypot(dx, dy, HERO.radius * 0.15);
+          tile.dx = dx * push;
+          tile.dy = dy * push;
+          tile.turn =
+            (((tile.pattern % 2 ? 1 : -1) * HERO.rotation * Math.PI) / 180) *
+            strength;
+          tile.impulse = lastMove;
+        }
+      }
+
+      // Даже под неподвижной мышью импульс затухает, а цвет сохраняется.
+      const age = Math.max(0, now - tile.impulse) / HERO.returnMs;
+      const weight = motion.matches || age >= 1 ? 0 : (1 - age) ** 3;
+      tile.target.x = tile.homeX + tile.dx * weight;
+      tile.target.y = tile.homeY + tile.dy * weight;
+      tile.target.angle = tile.turn * weight;
+      tile.half = (1 + Math.abs(tile.target.angle)) / 2;
+    }
+    separate(horizontal, 'x');
+    separate(vertical, 'y');
   }
 
-  // Раздвигаем соседей по кратчайшей оси с учётом поворота квадрата.
-  function separate() {
-    for (let pass = 0; pass < 12; pass++) {
-      let moved = false;
-      for (const { a, b, sx, sy } of neighbors) {
-        const gap = a.half + b.half;
-        const overlapX = gap - (b.x - a.x) * sx;
-        const overlapY = gap - (b.y - a.y) * sy;
-        if (overlapX <= 0 || overlapY <= 0) continue;
-        if (!sy || (sx && overlapX < overlapY)) {
-          a.x -= (sx * overlapX) / 2;
-          b.x += (sx * overlapX) / 2;
-        } else {
-          a.y -= overlapY / 2;
-          b.y += overlapY / 2;
-        }
-        moved = true;
-      }
-      if (!moved) return;
-    }
-
-    // В плотных рядах остаточное смещение передаём дальше по цепочке.
-    // Для каждой пары достаточно свободного места по одной из осей.
+  // Две ступени сглаживания сохраняют инерцию при смене направления.
+  // Общий коэффициент для всех плиток сохраняет зазоры между ними.
+  function animate(now) {
+    const dt = lastFrame ? Math.min(40, now - lastFrame) : 16;
+    lastFrame = now;
+    const blend = motion.matches ? 1 : 1 - Math.exp((-4.75 * dt) / HERO.pushMs);
+    updateTargets(now);
+    let moving = false;
     for (const tile of tiles) {
-      tile.right.length = 0;
-      tile.below.length = 0;
-    }
-    for (const { a, b, sx, sy } of neighbors) {
-      if (!sy || (sx && (b.x - a.x) * sx > b.y - a.y)) {
-        if (sx > 0) a.right.push(b);
-        else b.right.push(a);
-      } else {
-        a.below.push(b);
+      for (const key of ['x', 'y', 'angle']) {
+        tile.follow[key] += (tile.target[key] - tile.follow[key]) * blend;
+        tile[key] += (tile.follow[key] - tile[key]) * blend;
       }
+      if (
+        Math.abs(tile.x - tile.homeX) +
+          Math.abs(tile.y - tile.homeY) +
+          Math.abs(tile.angle) >
+        0.0005
+      )
+        moving = true;
     }
-    for (const a of byColumn) {
-      for (const b of a.right) b.x = Math.max(b.x, a.x + a.half + b.half);
+    if (!moving) {
+      for (const tile of tiles) {
+        tile.x = tile.follow.x = tile.homeX;
+        tile.y = tile.follow.y = tile.homeY;
+        tile.angle = tile.follow.angle = 0;
+      }
+      lastFrame = 0;
     }
-    for (const a of tiles) {
-      for (const b of a.below) b.y = Math.max(b.y, a.y + a.half + b.half);
-    }
+    return moving;
   }
 
   function render(now) {
     pending = false;
     if (!sheets[0].naturalWidth) return;
-    let playing = false;
-    for (const tile of tiles) {
-      if (animate(tile, now)) playing = true;
-      tile.x = tile.homeX + tile.dx;
-      tile.y = tile.homeY + tile.dy;
-      tile.half = 0.5 * (Math.cos(tile.angle) + Math.abs(Math.sin(tile.angle)));
-    }
-    separate();
+    let playing = animate(now);
     const unit = canvas.width / columns;
     ctx.setTransform(unit, 0, 0, unit, 0, 0);
     ctx.clearRect(0, 0, columns, rows + 1);

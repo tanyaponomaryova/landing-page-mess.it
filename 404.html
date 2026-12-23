@@ -1,0 +1,66 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 — Mess.it</title>
+    <link rel="icon" href="img/logo.svg" />
+    <link rel="preload" href="img/logo.svg" as="image" />
+    <link rel="preload" href="img/tiles/hero/pink.webp" as="image" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/sections.css" />
+    <link rel="stylesheet" href="styles/mobile.css" />
+    <script defer src="scripts/splash.js"></script>
+    <script defer src="scripts/hero.js"></script>
+    <script defer src="scripts/main.js"></script>
+  </head>
+  <body id="top">
+    <dialog class="splash" aria-label="Загрузка страницы">
+      <img src="img/logo.svg" width="154" height="61" alt="Mess.it" />
+    </dialog>
+
+    <!-- Общая рамка кнопок с четырьмя выемками. -->
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <g id="cta-frame">
+          <path
+            d="M294 0 H19 Q0 0 0 19 V38.5 M0 74.5 V94 Q0 113 19 113 H294
+                 M330 113 H605 Q624 113 624 94 V74.5 M624 38.5 V19 Q624 0 605 0 H330"
+          />
+          <path class="notch" transform="translate(312 0)" />
+          <path class="notch" transform="translate(624 56.5) rotate(90)" />
+          <path class="notch" transform="translate(312 113) rotate(180)" />
+          <path class="notch" transform="translate(0 56.5) rotate(270)" />
+        </g>
+      </defs>
+    </svg>
+    <header>
+      <a href="index.html#top"><img src="img/logo.svg" alt="Mess.it" /></a>
+      <button class="burger" type="button" aria-controls="sections" aria-expanded="false" aria-label="Меню разделов">
+        <span></span>
+      </button>
+      <nav id="sections" aria-label="Разделы сайта">
+        <a href="index.html#equipment">Оборудование</a>
+        <a href="index.html#app">Приложение</a>
+        <a href="index.html#community">Сообщество</a>
+        <a href="index.html#pricing">Тарифы</a>
+      </nav>
+    </header>
+
+    <main class="error-page">
+      <h1 aria-label="404"><canvas id="mosaic" data-error aria-hidden="true">404</canvas></h1>
+      <h2>Упс, эта страница пока не готова...</h2>
+      <p>Мы ещё работаем над приложением. А пока можно <a href="index.html">вернуться на главную</a> и заглянуть в студию.</p>
+    </main>
+    <footer>
+      <nav aria-label="Разделы в подвале">
+        <a href="index.html#equipment">Оборудование</a>
+        <a href="index.html#app">Приложение</a>
+        <a href="index.html#community">Сообщество</a>
+        <a href="index.html#pricing">Тарифы</a>
+      </nav>
+      <p>Проект является вымышленным и выполнен в рамках учебного курса.</p>
+      <a href="index.html#top"><img src="img/logo.svg" alt="Mess.it — наверх"></a>
+    </footer>
+  </body>
+</html>
