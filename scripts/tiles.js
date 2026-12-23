@@ -2,13 +2,13 @@
 const tileSettings = {
   // Сценарий
   clock: { frames: 13, fps: 5, mode: 'loop' },
-  materials: { frames: 10, fps: 5, mode: 'pingpong' },
-  pay: { frames: 10, fps: 5, mode: 'pingpong' },
-  'throw-wheel': { frames: 8, fps: 5, mode: 'loop' },
+  materials: { frames: 10, fps: 5, mode: 'loop' },
+  pay: { frames: 10, fps: 5, mode: 'loop' },
+  'throw-wheel': { frames: 8, fps: 5, mode: 'pingpong' },
   lock: { frames: 15, fps: 5, mode: 'pingpong' },
 
   // Сообщество
-  ai: { frames: 13, fps: 7, mode: 'pingpong' },
+  ai: { frames: 8, fps: 5, mode: 'pingpong' },
   glasses: { frames: 10, fps: 7, mode: 'pingpong' },
   messages: { frames: 12, fps: 5, mode: 'loop' },
 };
