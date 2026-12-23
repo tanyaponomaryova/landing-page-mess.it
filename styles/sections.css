@@ -289,6 +289,9 @@ figure::before {
     margin: calc(100% * 25 / 57) auto 0;
     pointer-events: auto;
   }
+  .hero .tagline.in-mosaic {
+    display: none;
+  }
 }
 .hero .tagline {
   position: absolute;
