@@ -30,18 +30,15 @@ nav { margin-left: auto; display: flex; gap: 6rem; }
   nav a::after { transition: transform .28s ease-in-out; }
 }
 
-/* Два варианта логотипа из первого экрана. */
-.hero { min-height: 108rem; padding-top: 3.9rem; }
-h1 { position: relative; margin-inline: 3.1rem; }
-h1 img:first-child { filter: brightness(1.38) saturate(1.5); }
-h1 img:last-child { position: absolute; inset: -7% 3% auto; width: 95%; opacity: 0; }
-h1:hover img:first-child { opacity: 0; }
-h1:hover img:last-child { opacity: 1; }
+/* Две свободные ячейки по краям оставляют место для движения. */
+.hero { min-height: 108rem; }
+#mosaic { display: block; width: 100%; aspect-ratio: 57 / 25; touch-action: pan-y pinch-zoom; }
+.hero noscript img { filter: brightness(.55); }
 .hero-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 3rem 8.2rem 0 18rem;
+  margin: 0 8.2rem 0 18rem;
 }
 
 .intro { padding: 19.8rem 3rem 10rem; min-height: 94.9rem; }

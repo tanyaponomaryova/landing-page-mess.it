@@ -6,10 +6,12 @@
   <title>Mess.it — керамическая студия</title>
   <link rel="icon" href="img/logo.svg">
   <link rel="preload" href="img/logo.svg" as="image">
+  <link rel="preload" href="img/tiles/hero/pink.webp" as="image">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/sections.css">
   <link rel="stylesheet" href="styles/mobile.css">
   <script defer src="scripts/splash.js"></script>
+  <script defer src="scripts/hero.js"></script>
   <script defer src="scripts/main.js"></script>
   <script defer src="scripts/tiles.js"></script>
 </head>
@@ -43,9 +45,9 @@
 
   <main>
     <section class="hero">
-      <h1>
-        <img src="img/studio/mosaic.webp" width="3718" height="1354" alt="Mess.it">
-        <img src="img/studio/wordmark.webp" width="1773" height="737" alt="">
+      <h1 aria-label="Mess.it">
+        <canvas id="mosaic" aria-hidden="true">Mess.it</canvas>
+        <noscript><img src="img/logo.svg" alt="Mess.it"></noscript>
       </h1>
       <div class="hero-bottom">
         <p class="tagline">керамическая студия,<br>где всё необходимое для работы доступно через приложение</p>
