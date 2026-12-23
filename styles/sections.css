@@ -1,0 +1,194 @@
+﻿header {
+  display: flex;
+  align-items: center;
+  height: 9.9rem;
+  padding: 0 3.7rem;
+  background: white;
+  border-radius: 1rem;
+  font-size: 2.15rem;
+}
+header img { width: 15.4rem; }
+nav { margin-left: auto; display: flex; gap: 6rem; }
+
+@media (min-width: 961px) {
+  nav { align-self: stretch; }
+  nav a { position: relative; display: flex; align-items: center; transition: color .25s; }
+  nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 3.6rem;
+    height: 1.8rem;
+    background: url("../img/shapes/notch.svg") center / 100% 100% no-repeat;
+    transform: translateX(-50%) scaleY(0);
+    transform-origin: bottom;
+  }
+  nav a:is(:hover, :focus-visible)::after { transform: translateX(-50%) scaleY(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  nav a::after { transition: transform .28s ease-in-out; }
+}
+
+/* Два варианта логотипа из первого экрана. */
+.hero { min-height: 108rem; padding-top: 3.9rem; }
+h1 { position: relative; margin-inline: 3.1rem; }
+h1 img:first-child { filter: brightness(1.38) saturate(1.5); }
+h1 img:last-child { position: absolute; inset: -7% 3% auto; width: 95%; opacity: 0; }
+h1:hover img:first-child { opacity: 0; }
+h1:hover img:last-child { opacity: 1; }
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 3rem 8.2rem 0 18rem;
+}
+
+.intro { padding: 19.8rem 3rem 10rem; min-height: 94.9rem; }
+.intro h2 span {
+  padding: 0 .22em;
+  background: url("../img/shapes/outline.svg") center / 100% 100% no-repeat;
+}
+.intro p { margin-top: 12rem; }
+.steps { --gap: 7rem; }
+.steps .track { padding-bottom: calc(9rem * var(--fit, 1)); }
+
+/* Подписи привязаны к оборудованию на плане. */
+#equipment { position: relative; overflow: hidden; }
+#equipment li {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  padding-left: 14rem;
+  height: 10.2rem;
+  background-size: 100% 100%;
+  font: 3.9rem/1 var(--display);
+  letter-spacing: normal;
+}
+#equipment li::before {
+  content: "";
+  position: absolute;
+  left: 2rem;
+  width: 6.3rem;
+  height: 6.3rem;
+  border-radius: 1.35rem;
+  background: #d9d9d9;
+}
+.label { top: 4%; left: 11%; width: 53rem; background-image: url("../img/shapes/label.svg"); }
+.storage { top: 14%; left: 56%; width: 49rem; background-image: url("../img/shapes/storage.svg"); }
+.shelves { top: 35%; left: 38%; width: 49rem; background-image: url("../img/shapes/shelves.svg"); }
+.wheel { top: 57%; left: 15%; width: 27rem; background-image: url("../img/shapes/wheel.svg"); }
+.tables { top: 66%; left: 58%; width: 42rem; background-image: url("../img/shapes/tables.svg"); }
+.kiln {
+  top: 54%;
+  right: -39rem;
+  width: 66.7rem;
+  background-image: url("../img/shapes/kiln.svg");
+  transition: right .3s;
+}
+.kiln small { margin-left: 5rem; width: 32rem; font: 1.85rem/1.1 var(--body); }
+.kiln button {
+  color: inherit;
+  background: none;
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.kiln button::after { content: " +"; }
+.kiln button[aria-expanded="true"]::after { content: " −"; }
+.kiln:has([aria-expanded="true"]) { right: 1rem; }
+.kiln [aria-expanded="false"] + small { visibility: hidden; }
+
+#app { padding: 19.5rem 2rem 17rem; text-align: center; }
+#app .cta { margin-inline: auto; }
+.stores { display: flex; justify-content: center; gap: 3.8rem; margin: 9.3rem 0 3rem; }
+.stores img { width: 27.7rem; }
+#community { padding: 10rem 0 25rem; }
+.features { display: flex; align-items: center; justify-content: center; gap: 10.5rem; margin-top: 19.5rem; }
+.features .ticket { zoom: var(--ticket-fit, 1); }
+
+/* Разворот журнала изделий. */
+.logbook { padding: 7rem 0 15rem; }
+.logbook .description { margin-top: 2.4rem; }
+.book {
+  display: flex;
+  justify-content: space-between;
+  width: 100rem;
+  min-height: 74.4rem;
+  margin: 20rem auto 0;
+  padding: 15rem 4rem 5rem;
+  background: url("../img/shapes/book.svg") center / 100% 100%;
+}
+.sheet { position: relative; width: 40rem; font: 3.1rem/1 var(--display); letter-spacing: normal; }
+.sheet h3 { font-size: 1em; }
+.sheet p { display: flex; align-items: center; gap: 2rem; margin-top: 2rem; }
+.piece { position: absolute; width: 28rem; bottom: calc(100% + 1rem); left: 3rem; }
+.sheet + .sheet .piece { width: 44rem; left: -3rem; bottom: calc(100% - 3rem); }
+.sheet span, .dates, table { font: 1.55rem/1.1 var(--body); }
+.sheet .status { padding: 1rem 2rem; background: #ffefe0; border-radius: .7rem; font-size: 2.3rem; }
+.status::before { content: "● "; color: #f0d1b4; }
+.clay { padding: .8rem; border: 1px solid; border-radius: .5rem; }
+.dates { display: flex; justify-content: space-between; }
+.dates p { display: block; }
+.dates span { display: block; margin-top: .5rem; font-size: 2.3rem; }
+table { margin-top: 2rem; border-collapse: collapse; width: 100%; text-align: left; }
+caption { font: 2.8rem var(--display); text-align: left; }
+td, th { font-weight: normal; width: 50%; padding: .65rem 0; border-bottom: 1px solid #ddd; }
+table:first-of-type td:first-child { background: url("../img/studio/glaze.webp") right 1rem center / 2.4rem auto no-repeat; }
+
+/* Тарифы выровнены по нижнему краю. */
+#pricing { display: flex; justify-content: center; align-items: flex-end; gap: 10rem; padding: 31rem 0 19rem; }
+.plan {
+  width: 49.3rem;
+  min-height: 51rem;
+  padding-bottom: 4rem;
+  background: white;
+  border-radius: 1rem;
+}
+.plan h3 { margin: -15rem -3.6rem 1rem; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .plan h3 img {
+    pointer-events: none;
+    transform: perspective(var(--perspective, 1200px)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform .4s ease-out;
+  }
+  .plan h3:hover img { transition-duration: .15s; }
+}
+.plan p { padding: 0 15.9rem 2.5rem 3.4rem; font-size: 1.65rem; line-height: 1; }
+.plan ul { margin: 2.5rem 3.4rem 0 10.4rem; font: 3.4rem/.95 var(--display); letter-spacing: normal; }
+.plan li { position: relative; margin-bottom: 2.6rem; }
+.plan li::before {
+  content: "";
+  position: absolute;
+  left: -5rem;
+  top: .5rem;
+  width: 2rem;
+  height: 2rem;
+  background: var(--accent);
+}
+.rookie { --accent: #b1d580; }
+.insider { --accent: #f980af; min-height: 49rem; }
+.studio-rat { --accent: #e3b9ff; min-height: 55rem; }
+.studio-rat h3 { margin-top: -23rem; }
+
+.reviews { --gap: 22rem; }
+.reviews .track { padding-top: calc(12rem * var(--fit, 1)); }
+figure {
+  position: relative;
+  width: 90.2rem;
+  min-height: 30.8rem;
+  padding: 4rem 35rem 2rem 3.4rem;
+  font-size: 2.94rem;
+  line-height: 1;
+  background: url("../img/shapes/review.svg") center / 100% 100%;
+}
+figure img { position: absolute; left: 65%; bottom: 1rem; width: 37rem; }
+figure:nth-child(2) img { width: 50rem; }
+figure:last-child img { width: 31rem; }
+figcaption { display: flex; align-items: center; gap: 3.7rem; margin-top: 4rem; font-size: 2.5rem; }
+figcaption::before { content: ""; width: 6.4rem; height: 5.8rem; background: #d9d9d9; border-radius: .3rem; }
+
+footer { display: grid; justify-items: center; gap: 3.7rem; padding: 21rem 0 17rem; }
+footer img { width: 137rem; }
+footer p { text-align: center; }

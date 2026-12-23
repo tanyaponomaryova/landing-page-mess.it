@@ -1,0 +1,99 @@
+﻿/* На небольших ноутбуках сохраняем читаемый размер мелкого текста. */
+@media (min-width: 961px) and (max-width: 1500px) {
+  header, .tagline { font-size: max(14px, 2.2rem); }
+  .ticket-copy { font-size: max(14px, 2.5rem); }
+  .plan p { padding-right: 3.4rem; font-size: max(13px, 1.8rem); }
+  .sheet span, .dates, table { font-size: max(11px, 1.6rem); }
+  .sheet { width: 43rem; }
+  .piece { bottom: 100%; }
+}
+
+@media (max-width: 960px) {
+  :root { font-size: clamp(6px, 1.7vw, 9px); --ink: #858585; }
+  body { font-size: 15px; }
+  header { height: auto; padding: 18px; background: white; gap: 20px; }
+  nav { display: grid; width: auto; grid-template-columns: repeat(2, auto); gap: 10px 16px; font-size: 13px; }
+  header img { width: min(24vw, 140px); filter: brightness(.65); }
+  h2 { font-size: clamp(36px, 8.5vw, 68px); line-height: 1.12; text-wrap: balance; }
+  h2 br { display: none; }
+  h2 img { width: .95em; }
+  .description, .tagline { width: min(90%, 450px); font-size: 15px; line-height: 1.28; }
+  .cta { width: min(90vw, 480px); height: min(17vw, 88px); font-size: min(8.7vw, 46px); }
+  .hero { padding: 12vw 0 0; min-height: 0; }
+  h1 { margin: 0; }
+  .hero-bottom { margin: 6rem 0 0; display: grid; justify-items: center; justify-content: center; gap: 4rem; text-align: center; }
+  .intro, #community, #app, .logbook { padding: 16rem 4vw 0; min-height: 0; }
+  .intro p { margin-top: 6rem; }
+
+  .reviews { --gap: 1.5vw; }
+  .steps { --gap: min(7vw, 36px); }
+  .ticket { width: min(76vw, 400px); }
+  .ticket-copy { font-size: 16px; line-height: 1.1; }
+  .ticket h3 { font-size: min(11vw, 52px); }
+  .features { flex-direction: column; gap: 22rem; margin: 10rem 0; }
+
+  #equipment ul { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 0 3vw; }
+  #equipment li {
+    position: static;
+    background: white;
+    padding: 6px 12px;
+    width: auto;
+    height: auto;
+    font-size: 24px;
+    border-radius: 6px;
+  }
+  #equipment li::before { display: none; }
+  .kiln { max-width: 100%; }
+  .kiln small { font-size: 12px; margin-left: 12px; width: auto; }
+  .kiln [aria-expanded="false"] + small { display: none; }
+  .stores { margin-top: 6rem; }
+  .stores img { width: min(31vw, 180px); }
+
+  .book { width: 100%; margin-top: 25rem; padding: 0; background: none; flex-wrap: wrap; gap: 24rem 3%; }
+  .sheet { width: 48%; padding: 14rem 3rem 4rem; background: white; border-radius: 10px; font-size: 25px; }
+  .sheet span, .dates, table { font-size: 12px; }
+  .dates span { font-size: 15px; }
+  .sheet .piece { width: 26rem; bottom: auto; top: -20rem; }
+  .sheet + .sheet .piece { width: 93%; bottom: auto; top: auto; transform: translateY(-100%); left: 3%; }
+  .sheet p { gap: 1rem; }
+  caption { font-size: 24px; }
+  #pricing { flex-direction: column; align-items: center; gap: 24rem; padding: 26rem 0 0; }
+  .plan { width: min(82vw, 420px); }
+  .plan h3 { margin-inline: -2.6rem; }
+  .plan p { font-size: 14px; padding-right: 3.4rem; }
+  .plan ul { font-size: 28px; }
+  .studio-rat { margin-top: 7rem; }
+
+  .reviews .track { padding-top: calc(19rem * var(--fit, 1)); }
+  figure {
+    background: white;
+    border-radius: 10px;
+    width: min(82vw, 430px);
+    padding: 12rem 3rem 3rem;
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  figure img, figure:nth-child(2) img, figure:last-child img {
+    width: 60%;
+    height: 28rem;
+    object-fit: contain;
+    left: 20%;
+    bottom: calc(100% - 9rem);
+  }
+  figcaption { font-size: 15px; }
+  footer { padding: 8rem 0 12rem; }
+  footer img { width: 94%; }
+}
+
+@media (max-width: 740px) {
+  .book { justify-content: center; }
+  .sheet { width: min(100%, 400px); }
+  .sheet + .sheet .piece { max-height: 33rem; object-fit: contain; }
+}
+
+@media (max-width: 370px) {
+  header { padding: 12px 8px; gap: 8px; }
+  nav { gap: 8px; font-size: 12px; }
+  .ticket h3 { font-size: 10vw; }
+  .sheet span, .dates, table { font-size: 10px; }
+}

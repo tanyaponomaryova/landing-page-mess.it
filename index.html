@@ -1,0 +1,266 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mess.it — керамическая студия</title>
+  <link rel="icon" href="img/logo.svg">
+  <link rel="preload" href="img/logo.svg" as="image">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/sections.css">
+  <link rel="stylesheet" href="styles/mobile.css">
+  <script defer src="scripts/splash.js"></script>
+  <script defer src="scripts/main.js"></script>
+</head>
+<body id="top">
+  <dialog class="splash" aria-label="Загрузка страницы">
+    <img src="img/logo.svg" width="154" height="61" alt="Mess.it">
+  </dialog>
+
+  <!-- Общая рамка кнопок с четырьмя выемками. -->
+  <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+    <defs>
+      <g id="cta-frame">
+        <path d="M294 0 H19 Q0 0 0 19 V38.5 M0 74.5 V94 Q0 113 19 113 H294
+                 M330 113 H605 Q624 113 624 94 V74.5 M624 38.5 V19 Q624 0 605 0 H330"/>
+        <path class="notch" transform="translate(312 0)"/>
+        <path class="notch" transform="translate(624 56.5) rotate(90)"/>
+        <path class="notch" transform="translate(312 113) rotate(180)"/>
+        <path class="notch" transform="translate(0 56.5) rotate(270)"/>
+      </g>
+    </defs>
+  </svg>
+  <header>
+    <a href="#top"><img src="img/logo.svg" alt="Mess.it"></a>
+    <nav aria-label="Разделы сайта">
+      <a href="#equipment">Оборудование</a>
+      <a href="#app">Приложение</a>
+      <a href="#community">Сообщество</a>
+      <a href="#pricing">Тарифы</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>
+        <img src="img/studio/mosaic.webp" width="3718" height="1354" alt="Mess.it">
+        <img src="img/studio/wordmark.webp" width="1773" height="737" alt="">
+      </h1>
+      <div class="hero-bottom">
+        <p class="tagline">керамическая студия,<br>где всё необходимое для работы доступно через приложение</p>
+        <a class="cta" href="#app">
+          <svg viewBox="-2 -2 628 117" preserveAspectRatio="none" aria-hidden="true"><use href="#cta-frame"/></svg>
+          Забронировать место
+        </a>
+      </div>
+    </section>
+
+    <section class="intro">
+      <h2>Мы <img src="img/tiles/palm.webp" width="220" height="234" alt=""> собрали всё <img src="img/tiles/vase.webp" width="220" height="220" alt=""> в одном<br>
+        месте <img src="img/tiles/flower.webp" width="220" height="220" alt=""> и создали систему, которая <img src="img/tiles/arrow.webp" width="220" height="220" alt=""><br>
+        помогает этим всем <img src="img/tiles/star.webp" width="220" height="220" alt=""> удобно <span>пользоваться</span></h2>
+      <p class="description">Мы знаем, что для создания чего-то классного нужна не только идея и немного глины. Нужны оборудованное место, инструменты, качественные материалы и понимание, как и когда всем этим можно воспользоваться.</p>
+    </section>
+
+    <!-- В макете у всех шагов одинаковый текст. -->
+    <section class="steps strip" aria-label="Как начать" tabindex="0">
+      <div class="track">
+        <article class="ticket">
+          <h3>Выбери время и место</h3>
+          <div class="ticket-copy">Какой коворкинг ближе к дому или к друзьям.</div>
+          <img src="img/tiles/desk.webp" width="786" height="786" alt="">
+        </article>
+        <article class="ticket">
+          <h3>Выбери время и место</h3>
+          <div class="ticket-copy">Какой коворкинг ближе к дому или к друзьям.</div>
+          <img src="img/tiles/cabinet.webp" width="706" height="706" alt="">
+        </article>
+        <article class="ticket">
+          <h3>Выбери время и место</h3>
+          <div class="ticket-copy">Какой коворкинг ближе к дому или к друзьям.</div>
+          <img src="img/tiles/cabinet.webp" width="706" height="706" alt="">
+        </article>
+        <article class="ticket">
+          <h3>Выбери время и место</h3>
+          <div class="ticket-copy">Какой коворкинг ближе к дому или к друзьям.</div>
+          <img src="img/tiles/pot.webp" width="754" height="754" alt="">
+        </article>
+        <article class="ticket">
+          <h3>Выбери время и место</h3>
+          <div class="ticket-copy">Какой коворкинг ближе к дому или к друзьям.</div>
+          <img src="img/tiles/lock.webp" width="706" height="706" alt="">
+        </article>
+      </div>
+    </section>
+
+    <section id="equipment" aria-label="Оборудование мастерской">
+      <img src="img/studio/map.webp" width="1920" height="1080" alt="План керамической мастерской" loading="lazy">
+      <ul>
+        <li class="label">Ячейки для хранения</li>
+        <li class="storage">Склад материалов</li>
+        <li class="shelves">Персональные полки</li>
+        <li class="wheel">Круги</li>
+        <li class="tables">Рабочие столы</li>
+        <li class="kiln">
+          <button type="button" aria-expanded="false" aria-controls="kiln-info">Печка</button>
+          <small id="kiln-info">Профессиональная муфельная печь для высокого и низкого обжига</small>
+        </li>
+      </ul>
+    </section>
+
+    <section id="app">
+      <h2>Расписание в приложении показывает<br> места и оборудование в реальном времени.</h2>
+      <!-- Добавить ссылки на магазины после публикации приложения. -->
+      <div class="stores">
+        <img src="img/tiles/play.webp" width="554" height="548" alt="Google Play">
+        <img src="img/tiles/apple.webp" width="558" height="548" alt="App Store">
+      </div>
+      <button class="cta" type="button" disabled>
+        <svg viewBox="-2 -2 628 117" preserveAspectRatio="none" aria-hidden="true"><use href="#cta-frame"/></svg>
+        Скачать приложение
+      </button>
+    </section>
+
+    <section id="community">
+      <h2>Мастера, <img src="img/tiles/okay.webp" width="222" height="222" alt=""> туториалы <img src="img/tiles/brush.webp" width="222" height="222" alt=""> и сообщество<br>
+        помогут разобраться, научиться <img src="img/tiles/hearts.webp" width="222" height="222" alt=""> новому<br>
+        и не бояться <img src="img/tiles/spark.webp" width="222" height="222" alt=""> экспериментов <img src="img/tiles/plant.webp" width="222" height="222" alt=""></h2>
+      <div class="features">
+        <article class="ticket">
+          <h3>ИИ-помощник</h3>
+          <div class="ticket-copy">Не помнишь, сколько сушить? Бот ответит быстрее, чем высохнет глина.</div>
+          <img src="img/tiles/assistant.webp" width="1156" height="1156" alt="">
+        </article>
+        <article class="ticket">
+          <h3>Туториалы<br> и база знаний<br> в приложении</h3>
+          <div class="ticket-copy">
+            <ul>
+              <li>какие бывают глины и чем отличаются</li>
+              <li>какие материалы подходят для еды</li>
+              <li>как ухаживать за изделием, чтобы оно жило долго</li>
+              <li>видео-уроки: центровка, ручки, декор</li>
+            </ul>
+          </div>
+          <img src="img/tiles/glasses.webp" width="1120" height="1120" alt="">
+        </article>
+        <article class="ticket">
+          <h3>Чат мастерской</h3>
+          <div class="ticket-copy">Делись работами, спрашивай, договаривайся о компании.</div>
+          <img src="img/tiles/chat.webp" width="1132" height="1132" alt="">
+        </article>
+      </div>
+    </section>
+
+    <section class="logbook">
+      <h2>Логбук</h2>
+      <p class="description">В логбуке видны все твои изделия и этап, на котором каждое находится. Ответственный за обжиг отмечает, что оно перешло в печь или уже остыло, и тебе приходит уведомление.</p>
+      <div class="book">
+        <article class="sheet">
+          <img class="piece" src="img/studio/goat.webp" width="562" height="700" alt="Керамический козлик" loading="lazy">
+          <h3>Название</h3>
+          <p>Статус <span class="status">Сушка</span></p>
+          <div class="dates">
+            <p>Дата начала <span>12.12.2026</span></p>
+            <p>Дата завершения <span>14.11.2026</span></p>
+          </div>
+          <p>Глина <span class="clay">White high temperature</span></p>
+          <table>
+            <caption>Глазури</caption>
+            <tr><th>Название</th><th>Способ нанесения</th></tr>
+            <tr><td>Transparent Gloss</td><td></td></tr>
+            <tr><td>Blue Matte</td><td></td></tr>
+          </table>
+          <table>
+            <caption>Обжиги</caption>
+            <tr><th>Температура</th><th>Конус</th></tr>
+            <tr><td>Бисквитный</td><td></td></tr>
+            <tr><td>Глазурный</td><td></td></tr>
+          </table>
+        </article>
+        <article class="sheet">
+          <img class="piece" src="img/studio/cup.webp" width="906" height="500" alt="Розовая чашка с сердечком" loading="lazy">
+          <h3>Название</h3>
+          <p>Статус <span class="status">Сушка</span></p>
+          <p>Глина <span class="clay">White high temperature</span></p>
+          <table>
+            <caption>Глазури</caption>
+            <tr><th>Название</th><th>Способ нанесения</th></tr>
+            <tr><td>Transparent Gloss</td><td></td></tr>
+            <tr><td>Blue Matte</td><td></td></tr>
+          </table>
+          <table>
+            <caption>Обжиги</caption>
+            <tr><th>Температура</th><th>Конус</th></tr>
+            <tr><td>Бисквитный</td><td></td></tr>
+            <tr><td>Глазурный</td><td></td></tr>
+          </table>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing" aria-label="Тарифы">
+      <article class="plan rookie">
+        <h3><img src="img/studio/rookie.webp" width="1130" height="662" alt="Rookie" loading="lazy"></h3>
+        <p>Почасовой доступ для тех, кто хочет попробовать себя в керамике и освоить азы самостоятельной работы.</p>
+        <ul>
+          <li>Оплата от 1 часа</li>
+          <li>Скидка на стартовый набор материалов и инструментов</li>
+          <li>Скидки на мастер-классы</li>
+        </ul>
+      </article>
+      <article class="plan insider">
+        <h3><img src="img/studio/insider.webp" width="1152" height="634" alt="Insider" loading="lazy"></h3>
+        <p>Абонемент для тех, кто регулярно возвращается к глине, экспериментирует и находит своих людей.</p>
+        <ul>
+          <li>8, 16 или 24 часа в месяц</li>
+          <li>Скидка 10% на материалы и инструменты</li>
+          <li>Личная полка и закрытые встречи сообщества</li>
+        </ul>
+      </article>
+      <article class="plan studio-rat">
+        <h3><img src="img/studio/studio-rat.webp" width="1122" height="854" alt="Studio Rat" loading="lazy"></h3>
+        <p>Безлимитный доступ для тех, кто готов проводить за гончарным кругом хоть каждый день.</p>
+        <ul>
+          <li>Неограниченное посещение</li>
+          <li>Скидка 10% на материалы и инструменты</li>
+          <li>Личный шкаф и приоритетное бронирование оборудования</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="reviews strip" aria-label="Отзывы" tabindex="0">
+      <div class="track">
+        <figure>
+          <blockquote>Пришла один раз на почасовом тарифе и не смогла остановиться!<br>С молодым человеком сделали парные кружки, всё понравилось!</blockquote>
+          <figcaption>Мария Гончарова</figcaption>
+          <img src="img/studio/jug.webp" width="736" height="756" alt="" loading="lazy">
+        </figure>
+        <figure>
+          <blockquote>Пришла один раз на почасовом тарифе и не смогла остановиться!<br>С молодым человеком сделали парные кружки, всё понравилось!</blockquote>
+          <figcaption>Мария Гончарова</figcaption>
+          <img src="img/studio/mugs.webp" width="1014" height="830" alt="" loading="lazy">
+        </figure>
+        <figure>
+          <blockquote>Пришла один раз на почасовом тарифе и не смогла остановиться!<br>С молодым человеком сделали парные кружки, всё понравилось!</blockquote>
+          <figcaption>Мария Гончарова</figcaption>
+          <img src="img/studio/cat.webp" width="626" height="736" alt="" loading="lazy">
+        </figure>
+        <figure>
+          <blockquote>Пришла один раз на почасовом тарифе и не смогла остановиться!<br>С молодым человеком сделали парные кружки, всё понравилось!</blockquote>
+          <figcaption>Мария Гончарова</figcaption>
+          <img src="img/studio/charm.webp" width="672" height="1070" alt="" loading="lazy">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <img src="img/studio/final.webp" width="1370" height="778" alt="Break plans, make ceramics" loading="lazy">
+    <p class="tagline">керамическая студия,<br>где всё необходимое для работы доступно через приложение</p>
+    <a class="cta" href="#app">
+      <svg viewBox="-2 -2 628 117" preserveAspectRatio="none" aria-hidden="true"><use href="#cta-frame"/></svg>
+      Забронировать место
+    </a>
+  </footer>
+</body>
+</html>

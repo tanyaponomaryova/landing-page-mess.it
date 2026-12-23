@@ -1,0 +1,201 @@
+﻿@font-face {
+  font-family: "TT Commons Pro Edu Variable";
+  src: url("../fonts/TTCommonsProEduVariable.ttf") format("truetype");
+  font-weight: 100 950;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Sexsmith;
+  src: url("../fonts/sexsmith.otf") format("opentype");
+  font-display: swap;
+}
+
+:root {
+  --paper: #ededed;
+  --ink: #afafaf;
+  --display: Sexsmith, Georgia, serif;
+  --body: "TT Commons Pro Edu Variable", Arial, sans-serif;
+  /* В исходном фрейме шириной 1920 px один rem равен 10 px. */
+  font-size: min(.52083333vw, 10px);
+}
+
+/* Не прокручиваем всю страницу при открытии прямой ссылки на раздел. */
+:root:focus-within { scroll-behavior: smooth; }
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, ul, p, figure, blockquote { margin: 0; }
+body {
+  max-width: 1920px;
+  margin: auto;
+  background: var(--paper);
+  color: var(--ink);
+  font: 2.4rem/1.1 var(--body);
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover, a:focus-visible { color: #806876; }
+:focus-visible { outline: 2px solid #956281; outline-offset: 3px; }
+img { display: block; width: 100%; height: auto; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--display); font-weight: normal; letter-spacing: normal; }
+h2 { text-align: center; font-size: 9.6rem; line-height: 1.24; }
+h2 img { display: inline-block; width: 1.14em; vertical-align: middle; }
+h3 { font-size: 6.9rem; line-height: .92; }
+
+.description { width: 53rem; margin-inline: auto; text-align: center; }
+
+/* Заставка размывает только содержимое за логотипом. */
+.splash {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: rgb(237 237 237 / 55%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.splash[open] { display: grid; place-items: center; }
+.splash::backdrop { background: transparent; }
+.splash img { width: clamp(150px, 20vw, 320px); filter: brightness(.55); }
+html:has(.splash[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+.tagline { width: 46rem; font-size: 2.26rem; line-height: 1.02; }
+.cta {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  width: 62.4rem;
+  height: 11.3rem;
+  background: transparent;
+  font: 6rem/1 var(--display);
+  letter-spacing: .04em;
+  transition: color .3s;
+}
+.cta svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+/* Совпадающие опорные точки позволяют плавно распрямить контур. */
+.notch {
+  d: var(--notch, path("M-18 0 C-13 0 -9 3 -9 8 S-5 16 0 16 S9 13 9 8 S13 0 18 0"));
+  transition: d .32s ease-in-out;
+}
+.cta:is(:hover, :focus-visible) {
+  color: #806876;
+  --notch: path("M-18 0 C-13 0 -9 0 -9 0 S-5 0 0 0 S9 0 9 0 S13 0 18 0");
+}
+@supports not (d: path("M0 0")) {
+  .cta svg { display: none; }
+  .cta { background: url("../img/shapes/button.svg") center / 100% 100% no-repeat; }
+  .cta:is(:hover, :focus-visible) {
+    background: none;
+    border-radius: .32em;
+    box-shadow: inset 0 0 0 .04em currentColor;
+  }
+}
+
+/* Выемки следуют за нижней границей текста при любом числе строк. */
+.ticket h3, .plan p { position: relative; }
+:is(.ticket h3, .plan p)::before,
+:is(.ticket h3, .plan p)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 3.6rem;
+  height: 1.8rem;
+  background: url("../img/shapes/notch.svg") center / 100% 100% no-repeat;
+}
+:is(.ticket h3, .plan p)::before {
+  left: 0;
+  transform: translate(-50%, 50%) rotate(90deg);
+}
+:is(.ticket h3, .plan p)::after {
+  right: 0;
+  transform: translate(50%, 50%) rotate(-90deg);
+}
+
+/* Общая карточка для сценариев и сообщества. */
+.ticket {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 50.3rem;
+  min-height: var(--ticket-height, 0px);
+  background: white;
+  border-radius: 1rem;
+}
+.ticket h3 { padding: 2.6rem 2.8rem 2rem; }
+.ticket-copy {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  padding: 2rem 2.8rem;
+  font-size: 2.5rem;
+  line-height: 1.05;
+}
+.ticket img {
+  width: 113%;
+  aspect-ratio: 1;
+  margin: 0 -6.5% -9rem;
+}
+.ticket li::before { content: "– "; }
+
+/* Без JS карточки остаются доступными в горизонтальной ленте. */
+.strip { overflow-x: auto; }
+.track { display: flex; gap: var(--gap); align-items: center; user-select: none; }
+.track > * { flex: none; }
+.track img { pointer-events: none; }
+
+/* Дополнительная высота секции задаёт путь прокрутки между карточками. */
+.strip.is-ready {
+  --step: clamp(240px, 42svh, 520px);
+  height: calc(100svh + var(--last) * var(--step));
+  overflow: clip;
+}
+.is-ready .track {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  grid-template: 100% / 100%;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.is-ready .track:active { cursor: grabbing; }
+.is-ready .track > * {
+  grid-area: 1 / 1;
+  zoom: var(--fit, 1);
+  transform: translateX(calc(var(--offset) * (100% + var(--gap)))) scale(.9);
+  filter: blur(2px);
+}
+.is-ready .track > [aria-current] {
+  transform: none;
+  filter: none;
+}
+.is-ready:focus-visible { outline: none; }
+.is-ready:focus-visible [aria-current] { outline: 2px solid #956281; outline-offset: 6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-ready .track > * { transition: transform .42s ease, filter .35s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:focus-within { scroll-behavior: auto; }
+  .cta, .notch { transition: none; }
+}
