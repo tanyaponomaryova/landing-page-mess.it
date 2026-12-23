@@ -57,7 +57,7 @@ header img {
   filter: brightness(0.55);
 }
 .intro {
-  padding: 19.8rem 3rem 10rem;
+  padding: 19rem 3rem 10rem;
   min-height: 94.9rem;
 }
 #app {
@@ -121,7 +121,7 @@ header img {
   border-radius: 1rem;
 }
 .plan h3 {
-  margin: 0 -3.6rem 1rem;
+  margin: 0 -1.6rem 1rem;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .splash > img {
@@ -135,27 +135,40 @@ header img {
   }
 }
 .plan p {
-  padding: 0 15.9rem 2.5rem 3.4rem;
-  font-size: 1.65rem;
-  line-height: 1;
+  /* Дополнительный отступ между плитками и описанием тарифа. */
+  padding-top: 3rem;
 }
 .plan ul {
-  margin: 2.5rem 3.4rem 0 10.4rem;
-  font: 3.4rem/0.95 var(--display);
+  font: max(20px, 3.4rem)/1 var(--display);
   letter-spacing: normal;
+  gap: 0.65em;
+  padding-bottom: 0;
 }
 .plan li {
   position: relative;
-  margin-bottom: 2.6rem;
+  padding-left: 1.15em;
 }
 .plan li::before {
   content: '';
   position: absolute;
-  left: -5rem;
-  top: 0.5rem;
-  width: 2rem;
-  height: 2rem;
+  left: 0;
+  top: 0.52em;
+  width: 0.55em;
+  height: 0.55em;
   background: var(--accent);
+}
+
+/* Для коротких фраз усиливаем тонкий контур кнопки. */
+.plan-key {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.25em 0.65em 0.3em;
+  text-wrap: balance;
+  text-align: center;
+}
+.plan-key svg {
+  stroke-width: 4;
 }
 .rookie {
   --accent: #b1d580;
@@ -165,9 +178,6 @@ header img {
 }
 .studio-rat {
   --accent: #e3b9ff;
-}
-.plan li:last-child {
-  margin-bottom: 0;
 }
 
 /* Круги вычитаются из фона, в выемках виден слой под плашкой. */
@@ -243,17 +253,50 @@ figure::before {
 }
 .hero {
   position: relative;
-  min-height: 97.4rem;
+  width: 100%;
+  min-height: calc(100svh - var(--menu-space));
+}
+@media (min-width: 961px) {
+  .hero {
+    /* Оставляем место для кнопки и нижнего отступа. */
+    --art-height: max(28rem, 100svh - var(--menu-space) - 14rem);
+    display: grid;
+    grid-template-columns: 100%;
+    justify-items: center;
+    align-content: center;
+    padding-bottom: 2rem;
+  }
+  .hero h1,
+  .hero-bottom {
+    grid-area: 1 / 1;
+    width: min(94%, calc(var(--art-height) * 57 / 25));
+    min-width: 0;
+  }
+  .hero h1 {
+    aspect-ratio: 57 / 25;
+    align-self: start;
+  }
+  .hero #mosaic {
+    height: 100%;
+    margin: 0;
+  }
+  .hero-bottom {
+    position: relative;
+    container-type: inline-size;
+    pointer-events: none;
+  }
+  .hero-bottom .cta {
+    margin: calc(100% * 25 / 57) auto 0;
+    pointer-events: auto;
+  }
 }
 .hero .tagline {
   position: absolute;
-  top: 11rem;
-  left: 26.5%;
-  font: 4.7rem/0.85 var(--display);
+  top: 6.7cqw;
+  left: 22.5cq;
+  font: 2.45cqw/0.85 var(--display);
+  text-align: center;
   pointer-events: none;
-}
-.hero .cta {
-  margin: -5rem auto 0;
 }
 .intro p {
   margin: 0 auto 12rem;
@@ -455,12 +498,13 @@ figure::before {
 .photo img {
   position: absolute;
   width: 36rem;
-  bottom: -3rem;
+  bottom: -1rem;
   left: 2rem;
 }
 .sheet + .sheet img {
   width: 50rem;
-  left: -6rem;
+  left: -1rem;
+  top: -1rem;
 }
 .sheet h3,
 .sheet p {
@@ -554,13 +598,13 @@ figure img {
   left: 64%;
   top: 43%;
   transform: translateY(-50%);
-  width: 41rem;
+  width: 35rem;
 }
 figure:nth-child(2) img {
   width: 50rem;
 }
 figure:last-child img {
-  width: 34rem;
+  width: 40rem;
 }
 figcaption {
   position: relative;
@@ -654,12 +698,13 @@ header.is-hidden {
 }
 .reviews {
   --card: 90.2rem;
-  --gap: 8rem;
+  --gap: 19rem;
 }
 .track {
   display: flex;
   gap: var(--gap);
   align-items: flex-start;
+  overflow-y: visible;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;

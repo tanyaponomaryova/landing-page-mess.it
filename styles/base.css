@@ -135,6 +135,7 @@ h3 {
   background: rgba(255, 255, 255, 0.55);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
+  user-select: none;
 }
 .splash[open] {
   display: grid;
@@ -171,7 +172,8 @@ html:has(.splash[open]) {
   letter-spacing: 0.04em;
   transition: color 0.3s;
 }
-.cta svg {
+.cta svg,
+.plan-key svg {
   position: absolute;
   inset: 0;
   width: 100%;

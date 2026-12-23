@@ -263,6 +263,27 @@ function initMosaic(canvas) {
     return moving;
   }
 
+  const tagline = canvas.closest('.hero')?.querySelector('.tagline');
+  const desktop = matchMedia('(min-width: 961px)');
+  const textColor = getComputedStyle(canvas).color;
+  const lines = tagline?.innerHTML.split(/<br\s*\/?>/i)
+    .map(line => line.trim().replace(/\s+/g, ' '));
+
+  // Координаты и интерлиньяж заданы в плитках сетки Mess.it.
+  function drawTagline() {
+    if (!tagline || !desktop.matches) return;
+    ctx.save();
+    ctx.translate(19.65, 4.42);
+    ctx.scale(0.01, 0.01);
+    ctx.fillStyle = textColor;
+    ctx.font = '140px Sexsmith';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    lines.forEach((line, i) => ctx.fillText(line, 0, i * 119));
+    ctx.restore();
+    tagline.classList.add('in-mosaic');
+  }
+
   function render(now) {
     pending = false;
     if (!sheets[0].naturalWidth) return;
@@ -292,9 +313,14 @@ function initMosaic(canvas) {
       }
       ctx.restore();
     }
+    drawTagline();
     if (playing) refresh();
   }
 
+  if (tagline) {
+    desktop.addEventListener('change', refresh);
+    document.fonts.load('48px Sexsmith').then(refresh);
+  }
   sheets.forEach((sheet) => sheet.addEventListener('load', refresh));
   new ResizeObserver(resize).observe(canvas);
   resize();

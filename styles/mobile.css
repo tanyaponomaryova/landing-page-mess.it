@@ -3,7 +3,6 @@
   header, .tagline { font-size: max(14px, 2.2rem); }
   .ticket-copy { font-size: max(14px, 2.5rem); }
   .card p { font-size: max(12px, 2.1rem); }
-  .plan p { padding-right: 3.4rem; font-size: max(13px, 1.8rem); }
   .sheet span, .dates, table { font-size: max(11px, 1.6rem); }
   .sheet { width: 43rem; }
   .piece { bottom: 100%; }
@@ -78,8 +77,7 @@
 
   .plan { width: min(82vw, 420px); }
   .plan h3 { margin-inline: -2.6rem; }
-  .plan p { font-size: 14px; padding-right: 3.4rem; }
-  .plan ul { font-size: 28px; }
+  .plan ul { font-size: min(7vw, 28px); }
 
 }
 @media (max-width: 960px) {

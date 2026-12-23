@@ -12,27 +12,32 @@ const tileSettings = {
   glasses: { frames: 10, fps: 7, mode: 'pingpong' },
   messages: { frames: 12, fps: 5, mode: 'loop' },
 
-  // Изделия в логбуке и отзывах. Число кадров определяется само.
-  goat: { fps: 5, mode: 'pingpong' },
-  cup: { fps: 5, mode: 'pingpong' },
-  jug: { fps: 5, mode: 'pingpong' },
-  mugs: { fps: 5, mode: 'pingpong' },
-  cat: { fps: 5, mode: 'pingpong' },
-  charm: { fps: 5, mode: 'pingpong' },
+  // Логбук
+  goat: { frames: 30, fps: 11, mode: 'pingpong' },
+  'mug-pink': { frames: 30, fps: 11, mode: 'pingpong' },
+
+  // Отзывы
+  vase: { frames: 30, fps: 10, mode: 'pingpong' },
+  'mugs-pair': { frames: 30, fps: 10, mode: 'pingpong' },
+  cat: { frames: 30, fps: 10, mode: 'pingpong' },
+  keychain: { frames: 30, fps: 10, mode: 'pingpong' },
 };
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function initTile(image) {
   // data-frames задаёт папку кадров, если картинка-заглушка лежит отдельно.
-  const folder = new URL(image.dataset.frames || '.', image.dataset.frames ? document.baseURI : image.src);
+  const folder = new URL(
+    image.dataset.frames || '.',
+    image.dataset.frames ? document.baseURI : image.src
+  );
   const name = folder.pathname.split('/').at(-2);
   const settings = tileSettings[name];
   if (!settings || settings.fps <= 0) return;
 
-  const { fps, mode } = settings;
-  let { frames } = settings;
-  let period;
+  const { fps, mode, frames } = settings;
+  // В режиме pingpong крайние кадры не повторяются дважды.
+  const period = mode === 'pingpong' ? 2 * frames - 2 : frames;
   let sequence;
   let visible = false;
   let animationId;
@@ -42,25 +47,15 @@ function initTile(image) {
 
   function loadFrame(index) {
     const frame = new Image();
-    frame.src = new URL(String(index + 1).padStart(4, '0') + '.webp', folder).href;
+    frame.src = new URL(
+      String(index + 1).padStart(4, '0') + '.webp',
+      folder
+    ).href;
     return frame.decode().then(() => frame);
   }
 
-  async function loadFrames() {
-    let images = [];
-    if (frames) {
-      images = await Promise.all(Array.from({ length: frames }, (_, i) => loadFrame(i)));
-    } else {
-      // Загружаем по порядку, пока не закончатся файлы.
-      try {
-        for (let i = 0; i < 200; i++) images.push(await loadFrame(i));
-      } catch {}
-      frames = images.length;
-      if (frames < 2) throw new Error('Нет кадров');
-    }
-    // В режиме pingpong крайние кадры не повторяются дважды.
-    period = mode === 'pingpong' ? 2 * frames - 2 : frames;
-    return images;
+  function loadFrames() {
+    return Promise.all(Array.from({ length: frames }, (_, i) => loadFrame(i)));
   }
 
   function draw(time) {

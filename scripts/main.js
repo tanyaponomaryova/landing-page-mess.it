@@ -31,7 +31,7 @@ document.querySelectorAll('.splash').forEach((area) => {
 
 // Лёгкое отталкивание в тарифах и финальной надписи.
 const SIGN_RADIUS = 1.8; // В ширинах плитки
-const SIGN_SHIFT = 4; // Максимальное смещение в процентах
+const SIGN_SHIFT = 10; // Максимальное смещение в процентах
 const SIGN_RETURN_MS = 1100;
 
 document.querySelectorAll('.tile-sign').forEach((sign) => {
@@ -131,7 +131,7 @@ document.querySelectorAll('h2 img').forEach((image) => {
   });
 });
 
-// Ленты листаются пальцем и тачпадом сами, здесь добавлено перетаскивание мышью.
+// Колесо и перетаскивание дополняют нативные горизонтальные жесты.
 document.querySelectorAll('.strip .track').forEach((track) => {
   const cards = [...track.children];
   let startX;
@@ -154,10 +154,55 @@ document.querySelectorAll('.strip .track').forEach((track) => {
       0
     );
 
+  // Пока карточка движется, не передаём инерцию колеса странице.
+  let wheelTarget = null;
+  track.closest('.strip').addEventListener(
+    'wheel',
+    (event) => {
+      if (
+        event.ctrlKey ||
+        event.shiftKey ||
+        !event.cancelable ||
+        Math.abs(event.deltaY) <= Math.abs(event.deltaX) ||
+        track.scrollWidth <= track.clientWidth
+      )
+        return;
+
+      const direction = Math.sign(event.deltaY);
+      if (
+        wheelTarget !== null &&
+        event.timeStamp < wheelTarget.until &&
+        direction === wheelTarget.direction
+      ) {
+        event.preventDefault();
+        return;
+      }
+
+      const index =
+        wheelTarget && event.timeStamp < wheelTarget.until
+          ? wheelTarget.index
+          : nearest();
+      const next = index + direction;
+      // За пределами ленты продолжаем обычную прокрутку страницы.
+      if (!cards[next]) return;
+
+      event.preventDefault();
+      wheelTarget = { index: next, direction, until: event.timeStamp + 450 };
+      track.scrollTo({
+        left: center(cards[next]),
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'instant'
+          : 'smooth',
+      });
+    },
+    { passive: false }
+  );
+
   track.addEventListener('pointerdown', (event) => {
     // Телефоны и планшеты используют обычную прокрутку браузера.
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
     if (track.scrollWidth <= track.clientWidth) return;
+    wheelTarget = null;
     startX = event.clientX;
     startScroll = track.scrollLeft;
     startIndex = nearest();
@@ -188,16 +233,15 @@ document.querySelectorAll('.strip .track').forEach((track) => {
 const seams = new ResizeObserver((entries) => {
   for (const { target } of entries) {
     const card = target.parentElement;
-    card.style.setProperty(
-      '--seam',
-      target.offsetTop + target.offsetHeight + 'px'
-    );
+    // При изменении высоты плиток выемки остаются под описанием.
+    const seam = card.querySelector(':scope > p.ticket-copy') ?? target;
+    card.style.setProperty('--seam', seam.offsetTop + seam.offsetHeight + 'px');
   }
 });
 document
   .querySelectorAll('.ticket h3, .plan p, .plan h3')
   .forEach((element) => {
-    seams.observe(element);
+    seams.observe(element, { box: 'border-box' });
   });
 
 // Карта мастерской: одновременно открыта только одна плашка.
