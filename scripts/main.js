@@ -229,6 +229,40 @@ document.querySelectorAll('.strip .track').forEach((track) => {
   track.addEventListener('pointercancel', release);
 });
 
+// Замкнутый контур плашки с четырьмя полукруглыми выемками.
+const planFrames = new ResizeObserver((entries) => {
+  for (const { target, borderBoxSize } of entries) {
+    const svg = target.querySelector('svg');
+    const { inlineSize, blockSize } = borderBoxSize[0];
+    if (!inlineSize || !blockSize) continue;
+
+    const scale = 117 / (1.55 * parseFloat(getComputedStyle(target).fontSize));
+    const w = inlineSize * scale - 4;
+    const h = blockSize * scale - 4;
+    const x = w / 2;
+    const y = h / 2;
+    svg.setAttribute('viewBox', `-2 -2 ${w + 4} ${h + 4}`);
+    svg.querySelector('path').setAttribute('d', `
+      M19 0 H${x - 10} a10 10 0 0 0 20 0
+      H${w - 19} Q${w} 0 ${w} 19
+      V${y - 10} a10 10 0 0 0 0 20
+      V${h - 19} Q${w} ${h} ${w - 19} ${h}
+      H${x + 10} a10 10 0 0 0 -20 0
+      H19 Q0 ${h} 0 ${h - 19}
+      V${y + 10} a10 10 0 0 0 0 -20
+      V19 Q0 0 19 0 Z
+    `);
+  }
+});
+
+document.querySelectorAll('.plan-key').forEach((label) => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.append(document.createElementNS(svg.namespaceURI, 'path'));
+  label.prepend(svg);
+  planFrames.observe(label, { box: 'border-box' });
+});
+
 // Линия выемок следует за высотой заголовка или описания тарифа.
 const seams = new ResizeObserver((entries) => {
   for (const { target } of entries) {

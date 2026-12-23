@@ -132,7 +132,7 @@ h3 {
   height: 100%;
   max-width: none;
   max-height: none;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(222, 222, 222, 0.55);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   user-select: none;
@@ -159,6 +159,7 @@ html:has(.splash[open]) {
   line-height: 1.02;
 }
 .cta {
+  isolation: isolate;
   position: relative;
   display: grid;
   place-items: center;
@@ -172,7 +173,6 @@ html:has(.splash[open]) {
   letter-spacing: 0.04em;
   transition: color 0.3s;
 }
-.cta svg,
 .plan-key svg {
   position: absolute;
   inset: 0;
@@ -180,33 +180,40 @@ html:has(.splash[open]) {
   height: 100%;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.4;
+  stroke-width: 1;
   stroke-linecap: round;
   pointer-events: none;
 }
 
-/* Совпадающие опорные точки позволяют плавно распрямить контур. */
-.notch {
-  d: var(
-    --notch,
-    path(
-      'M-18 0 C-14 0 -10 0 -10 0 C-10 5.5 -5.5 10 0 10 C5.5 10 10 5.5 10 0 C10 0 14 0 18 0'
-    )
-  );
-  transition: d 0.32s ease-in-out;
+/* Белая заливка с четырьмя выемками по краям. */
+@property --cta-cut {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
 }
-.cta:focus-visible {
-  color: var(--hover);
-  --notch: path(
-    'M-18 0 C-14 0 -10 0 -10 0 C-10 0 -5.5 0 0 0 C5.5 0 10 0 10 0 C10 0 14 0 18 0'
-  );
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: white;
+  border-radius: 0.32em;
+  --cta-cut: 0.167em;
+  mask-image:
+    linear-gradient(black, black),
+    radial-gradient(circle var(--cta-cut) at top, black 96%, transparent),
+    radial-gradient(circle var(--cta-cut) at right, black 96%, transparent),
+    radial-gradient(circle var(--cta-cut) at bottom, black 96%, transparent),
+    radial-gradient(circle var(--cta-cut) at left, black 96%, transparent);
+  mask-composite: subtract, add, add, add, add;
+  transition: --cta-cut 0.32s ease-in-out;
+}
+.cta:focus-visible::before {
+  --cta-cut: 0px;
 }
 @media (hover: hover) {
-  .cta:hover {
-    color: var(--hover);
-    --notch: path(
-      'M-18 0 C-14 0 -10 0 -10 0 C-10 0 -5.5 0 0 0 C5.5 0 10 0 10 0 C10 0 14 0 18 0'
-    );
+  .cta:hover::before {
+    --cta-cut: 0px;
   }
 }
 /* Общая карточка для сценариев и сообщества. */
@@ -240,7 +247,7 @@ html:has(.splash[open]) {
     scroll-behavior: auto;
   }
   .cta,
-  .notch {
+  .cta::before {
     transition: none;
   }
 }

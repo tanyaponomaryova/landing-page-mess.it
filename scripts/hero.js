@@ -1,9 +1,9 @@
 ﻿// Расстояния — в ширинах плитки, время — в миллисекундах.
 const HERO = {
   radius: 10,
-  distance: 1,
+  distance: 10,
   rotation: 12,
-  pushMs: 250,
+  pushMs: 150,
   // Возврат начинается сразу после импульса, без паузы.
   returnMs: 30000,
   fadeMs: 350,
@@ -37,16 +37,43 @@ const logoLayout = [
 
 // 404 использует тот же движок, что и логотип.
 function errorLayout() {
-  const four = ['.....###.', '....####.', '...#####.', '..###.##.', '.###..##.', '###...##.', '#########', '#########', '......##.', '......##.', '......##.'];
-  const zero = ['..#####..', '.#######.', '###...###', '###...###', '###...###', '###...###', '###...###', '###...###', '###...###', '.#######.', '..#####..'];
+  const four = [
+    '.....###.',
+    '....####.',
+    '...#####.',
+    '..###.##.',
+    '.###..##.',
+    '###...##.',
+    '#########',
+    '#########',
+    '......##.',
+    '......##.',
+    '......##.',
+  ];
+  const zero = [
+    '..#####..',
+    '.#######.',
+    '###...###',
+    '###...###',
+    '###...###',
+    '###...###',
+    '###...###',
+    '###...###',
+    '###...###',
+    '.#######.',
+    '..#####..',
+  ];
   let seed = 404;
-  return four.map((row, i) => (row + '..' + zero[i] + '..' + row)
-    .replace(/#/g, () => String.fromCharCode(65 + (seed = seed * 31 % 997) % 24)));
+  return four.map((row, i) =>
+    (row + '..' + zero[i] + '..' + row).replace(/#/g, () =>
+      String.fromCharCode(65 + ((seed = (seed * 31) % 997) % 24))
+    )
+  );
 }
 
 function initMosaic(canvas) {
   const layout = canvas.hasAttribute('data-error') ? errorLayout() : logoLayout;
-  canvas.style.aspectRatio = (layout[0].length + 4) + ' / ' + (layout.length + 4);
+  canvas.style.aspectRatio = layout[0].length + 4 + ' / ' + (layout.length + 4);
   const ctx = canvas.getContext('2d');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const columns = layout[0].length + 4;
@@ -266,8 +293,9 @@ function initMosaic(canvas) {
   const tagline = canvas.closest('.hero')?.querySelector('.tagline');
   const desktop = matchMedia('(min-width: 961px)');
   const textColor = getComputedStyle(canvas).color;
-  const lines = tagline?.innerHTML.split(/<br\s*\/?>/i)
-    .map(line => line.trim().replace(/\s+/g, ' '));
+  const lines = tagline?.innerHTML
+    .split(/<br\s*\/?>/i)
+    .map((line) => line.trim().replace(/\s+/g, ' '));
 
   // Координаты и интерлиньяж заданы в плитках сетки Mess.it.
   function drawTagline() {
