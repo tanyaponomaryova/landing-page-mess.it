@@ -2,6 +2,7 @@
 @media (min-width: 961px) and (max-width: 1500px) {
   header, .tagline { font-size: max(14px, 2.2rem); }
   .ticket-copy { font-size: max(14px, 2.5rem); }
+  .card p { font-size: max(12px, 2.1rem); }
   .plan p { padding-right: 3.4rem; font-size: max(13px, 1.8rem); }
   .sheet span, .dates, table { font-size: max(11px, 1.6rem); }
   .sheet { width: 43rem; }
@@ -9,7 +10,7 @@
 }
 
 @media (max-width: 960px) {
-  :root { font-size: clamp(6px, 1.7vw, 9px); --ink: #858585; }
+  :root { font-size: clamp(6px, 1.7vw, 9px); }
   body { font-size: 15px; }
   :root { --menu-space: 80px; }
   header {
@@ -17,7 +18,6 @@
     width: 184px;
     height: 56px;
     padding: 0 6px 0 15px;
-    background-image: url("../img/shapes/menu-mobile.svg");
   }
   header img { width: 96px; }
   .burger {
@@ -36,7 +36,7 @@
     width: 23px;
     height: 2px;
     border-radius: 2px;
-    background: #858585;
+    background: var(--ink);
   }
   .burger span { position: relative; }
   .burger span::before, .burger span::after { position: absolute; }
@@ -68,7 +68,6 @@
 
 
 
-  .steps { --gap: min(10vw, 54px); }
   .ticket { width: min(76vw, 400px); }
   .ticket-copy { font-size: 16px; line-height: 1.1; }
   .ticket h3 { font-size: min(11vw, 52px); }
@@ -102,32 +101,7 @@
   .hero .cta { margin: 0; }
   .intro p { margin: 0 auto 6rem; }
   .badge { width: 172px; height: 50px; font-size:17px; }
-  .strip .badge { margin-bottom:-50px; }
-  .steps .track { padding-top: calc(var(--menu-space) + 60px); }
   #equipment { padding: 8rem 0 2rem; }
-  /* Горизонтальная расстановка из мобильной группы Figma. */
-  .workshop { width: 96%; margin-top: 4rem; aspect-ratio: 3208 / 2167; }
-  .lockers { width: 16.05%; }
-  .sink { left: 17.2%; top: 10.1%; width: 14.06%; }
-  .shelves { left: 33.35%; width: 24.88%; }
-  .supplies { left: 58.23%; width: 24.88%; }
-  .station.clay { left: 83.1%; }
-  .wheels { width: 29.7%; }
-  .kiln { left: 80.52%; top: 50.16%; width: 19.48%; }
-  .callout button { font-size: clamp(17px, 4vw, 32px); padding: 8px 10px; --cut: 4px; }
-  .callout p { width: min(215px,62vw); font-size: 15px; padding: 12px; }
-  .lockers .callout, .wheels .callout { left:0; transform:none; }
-  .sink p, .wheels p, .supplies p { left: 50%; transform: translateX(-50%); }
-  .sink p, .wheels p { left: 0; transform: none; }
-  .supplies p { left:auto; right: 0; transform:none; }
-  .kiln .callout, .clay .callout { left:auto; right:0; transform:none; }
-  .shelves .callout { top: 4%; }
-  .lockers .callout { top: 32%; }
-  .clay .callout { top: 22%; }
-  .table .callout { top: 15%; }
-  .wheels .callout { top: 46%; }
-  .sink .callout { top: 62%; }
-  .supplies .callout { top: 60%; }
   .book { width:100%; margin-top: 14rem; padding:0; background:none; flex-wrap:wrap; gap:16rem 3%; justify-content:center; }
   .sheet { width:min(100%,400px); padding:3rem; background:white; border-radius:10px; font-size:24px; }
   .sheet span, table { font-size: 13px; }
@@ -139,14 +113,12 @@
   caption { font-size: 26px; }
   #pricing { padding:12rem 0; }
   .plans { flex-direction:column; gap:9rem; }
-  .reviews .track { padding: calc(var(--menu-space) + 56px + 19rem) 0 9rem; }
   figure { width:min(86vw,440px); min-height:0; padding: 11rem 3rem 3rem; font-size:17px; line-height:1.13; }
   figure img, figure:nth-child(2) img, figure:last-child img {
     width:64%; height:27rem; object-fit:contain; left:18%; top:auto; bottom:calc(100% - 9rem); transform:none;
   }
   figcaption { font-size:15px; padding-left:9rem; }
   figcaption strong { font-size:27px; }
-  .fiction { margin:-7rem auto 0; bottom:12px; width:auto; text-align:center; font-size:15px; }
   .final-cta { padding:8rem 0 6rem; }
   .final-cta .tile-sign { width: 94%; }
   footer { margin:4rem 12px 12px; padding:20px; grid-template-columns:1fr 1fr; gap:20px; font-size:15px; }
@@ -158,10 +130,78 @@
   .error-page p { font-size:18px; }
 }
 @media (max-width: 370px) {
-  .callout button { padding: 6px 8px; font-size: 15px; }
-  .lockers .callout { top: 37%; }
-  .wheels .callout { top: 56%; }
   .ticket h3 { font-size:10vw; }
   .sheet span, table { font-size:12px; }
   footer { padding:16px; gap:12px; }
+}
+
+@media (max-width: 960px) {
+  /* Каждая секция занимает не меньше экрана. */
+  .hero, .intro, #equipment, #app, #community, .logbook, #pricing, .final-cta {
+    min-height: 100svh;
+    padding-block: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero { min-height: calc(100svh - var(--menu-space)); padding-block: 24px; }
+  .final-cta { align-items: center; }
+  .features { align-items: center; }
+
+
+  /* Отзыв: фото, текст, автор. Две пары выемок разделяют блоки. */
+  figure { display: flex; flex-direction: column; padding: 0 24px 16px; }
+  figure::before {
+    --holes: radial-gradient(circle var(--cut) at 0 220px, #000 96%, transparent),
+      radial-gradient(circle var(--cut) at 100% 220px, #000 96%, transparent),
+      radial-gradient(circle var(--cut) at 0 calc(100% - 100px), #000 96%, transparent),
+      radial-gradient(circle var(--cut) at 100% calc(100% - 100px), #000 96%, transparent);
+  }
+  figure img, figure:nth-child(2) img, figure:last-child img {
+    order: -1; flex: none; position: static; transform: none;
+    width: 100%; height: 220px; padding: 16px 0; object-fit: contain;
+  }
+  blockquote { padding: 20px 0; }
+  figcaption { height: 84px; margin: 0; padding-top: 16px; }
+  figcaption::before { top: 18px; }
+}
+
+/* Телефоны: карточки в одну колонку растягиваются по ширине. */
+@media (max-width: 600px) {
+  .ticket, .plan, .sheet { width: calc(100vw - 48px); }
+  .features, .plans, .book { align-items: center; }
+}
+
+@media (max-width: 960px) {
+  /* Карта: по нажатию на кружок плашка открывается внизу экрана. */
+  .workshop { width: 92%; margin-top: 4rem; }
+  .dot { left: -16px; top: -16px; width: 32px; height: 32px; border: 8px solid transparent; background: white padding-box; filter: drop-shadow(0 0 3px rgb(0 0 0 / 25%)); }
+  .callout::before { display: none; }
+  .card, .flip .card {
+    position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px;
+    width: auto; max-width: 360px; margin: auto; padding: 16px;
+    border-radius: 10px; box-shadow: 0 4px 20px rgb(0 0 0 / 12%);
+    clip-path: none; translate: 0 12px;
+    transition: opacity .3s ease, translate .3s ease, visibility .3s;
+  }
+  .flip.is-open .card { clip-path: none; }
+  .is-open .card { translate: 0; }
+  .card h3 { font-size: 28px; padding-right: 36px; }
+  .card p { margin-top: 8px; font-size: 15px; }
+  .close { display: block; position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; color: inherit; font: 30px/1 var(--body); cursor: pointer; }
+
+  /* «Как это работает»: обычная колонка, как у сообщества. */
+  .steps { overflow: visible; min-height: 100svh; padding: 80px 4vw; }
+  .steps .track { flex-direction: column; align-items: center; gap: 22rem; padding: 10rem 0; overflow: visible; scroll-snap-type: none; cursor: auto; user-select: auto; }
+  .steps .track > * { width: min(76vw, 400px); }
+}
+
+@media (max-width: 960px) {
+  .reviews { --card: min(86vw, 440px); --gap: 16px; min-height: 100svh; padding: 80px 0 48px; display: flex; flex-direction: column; justify-content: center; }
+  .reviews .track { padding-block: 32px; }
+  .fiction { width: auto; margin: 0 auto; text-align: center; font-size: 15px; }
+}
+@media (max-width: 600px) {
+  .reviews { --card: calc(100vw - 48px); }
+  .steps .track > * { width: calc(100vw - 48px); }
 }

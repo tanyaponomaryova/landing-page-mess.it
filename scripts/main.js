@@ -1,7 +1,7 @@
 ﻿// Наклон логотипа заставки. Чем меньше перспектива, тем заметнее объём.
-const TILT_X_DEG = 6;
-const TILT_Y_DEG = 8;
-const PERSPECTIVE_PX = 1000;
+const TILT_X_DEG = 15;
+const TILT_Y_DEG = 15;
+const PERSPECTIVE_PX = 500;
 
 const tiltEnabled = window.matchMedia(
   '(hover: hover) and (prefers-reduced-motion: no-preference)'
@@ -37,8 +37,13 @@ const SIGN_RETURN_MS = 1100;
 document.querySelectorAll('.tile-sign').forEach((sign) => {
   const columns = Number(getComputedStyle(sign).getPropertyValue('--columns'));
   const tiles = [...sign.children].map((image, index) => ({
-    image, col: index % columns, row: Math.floor(index / columns),
-    x: 0, y: 0, dx: 0, dy: 0,
+    image,
+    col: index % columns,
+    row: Math.floor(index / columns),
+    x: 0,
+    y: 0,
+    dx: 0,
+    dy: 0,
   }));
   let lastMove = 0;
   let frame = 0;
@@ -69,27 +74,32 @@ document.querySelectorAll('.tile-sign').forEach((sign) => {
   function repel(event) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rect = sign.getBoundingClientRect();
-    const x = (event.clientX - rect.left) * columns / rect.width;
-    const y = (event.clientY - rect.top) * (tiles.length / columns) / rect.height;
+    const x = ((event.clientX - rect.left) * columns) / rect.width;
+    const y =
+      ((event.clientY - rect.top) * (tiles.length / columns)) / rect.height;
     for (const tile of tiles) {
-      const dx = tile.col + .5 - x;
-      const dy = tile.row + .5 - y;
+      const dx = tile.col + 0.5 - x;
+      const dy = tile.row + 0.5 - y;
       const distance = Math.hypot(dx, dy);
       const strength = SIGN_SHIFT * Math.max(0, 1 - distance / SIGN_RADIUS);
-      tile.dx = strength * dx / Math.max(distance, .35);
-      tile.dy = strength * dy / Math.max(distance, .35);
+      tile.dx = (strength * dx) / Math.max(distance, 0.35);
+      tile.dy = (strength * dy) / Math.max(distance, 0.35);
     }
 
     // Соседние плитки уступают место друг другу, сохраняя швы.
     for (let i = 0; i < tiles.length; i++) {
       const tile = tiles[i];
-      if (tile.col && tile.dx >= 0) tile.dx = Math.max(tile.dx, tiles[i - 1].dx);
-      if (tile.row && tile.dy >= 0) tile.dy = Math.max(tile.dy, tiles[i - columns].dy);
+      if (tile.col && tile.dx >= 0)
+        tile.dx = Math.max(tile.dx, tiles[i - 1].dx);
+      if (tile.row && tile.dy >= 0)
+        tile.dy = Math.max(tile.dy, tiles[i - columns].dy);
     }
     for (let i = tiles.length - 1; i >= 0; i--) {
       const tile = tiles[i];
-      if (tile.col && tile.dx < 0) tiles[i - 1].dx = Math.min(tiles[i - 1].dx, tile.dx);
-      if (tile.row && tile.dy < 0) tiles[i - columns].dy = Math.min(tiles[i - columns].dy, tile.dy);
+      if (tile.col && tile.dx < 0)
+        tiles[i - 1].dx = Math.min(tiles[i - 1].dx, tile.dx);
+      if (tile.row && tile.dy < 0)
+        tiles[i - columns].dy = Math.min(tiles[i - columns].dy, tile.dy);
     }
     lastMove = performance.now();
     if (!frame) frame = requestAnimationFrame(animate);
@@ -121,138 +131,156 @@ document.querySelectorAll('h2 img').forEach((image) => {
   });
 });
 
-// Только карточки сообщества сохраняют общую высоту.
-function measureTickets() {
-  const styles = document.documentElement.style;
-  styles.removeProperty('--ticket-height');
-  styles.removeProperty('--ticket-fit');
-  const tickets = [...document.querySelectorAll('.features .ticket')];
-  const height = Math.max(...tickets.map((ticket) => ticket.offsetHeight));
-  styles.setProperty('--ticket-height', height + 'px');
-}
-
-// Вертикальная прокрутка управляет обеими каруселями.
-function initCarousel(section) {
-  const track = section.querySelector('.track');
+// Ленты листаются пальцем и тачпадом сами, здесь добавлено перетаскивание мышью.
+document.querySelectorAll('.strip .track').forEach((track) => {
   const cards = [...track.children];
-  const isSteps = section.classList.contains('steps');
-  const last = cards.length - 1;
-  let active = -1;
-
-  section.style.setProperty('--last', last);
-  section.classList.add('is-ready');
-
-  // В альбомной ориентации учитываем часть иллюстрации за краем карточки.
-  function resize() {
-    track.style.removeProperty('--fit');
-    if (isSteps) measureTickets();
-    const style = getComputedStyle(track);
-    // Меню не масштабируется вместе с карточками сценария.
-    const menu = Math.min(parseFloat(style.paddingTop), track.clientHeight * .42);
-    const overhang =
-      parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) - menu;
-    const height =
-      Math.max(...cards.map((card) => card.offsetHeight)) + overhang;
-    const fit = Math.min(1, ((track.clientHeight - menu) * 0.94) / height);
-    track.style.setProperty('--fit', fit);
-    if (isSteps)
-      document.documentElement.style.setProperty('--ticket-fit', fit);
-    update();
-  }
-
-  function update() {
-    const distance = section.offsetHeight - track.offsetHeight;
-    const progress = -section.getBoundingClientRect().top / distance;
-    const index = Math.max(0, Math.min(last, Math.round(progress * last)));
-    if (active === index) return;
-
-    active = index;
-    cards.forEach((card, i) => {
-      card.style.setProperty('--offset', i - active);
-      if (i === active) card.setAttribute('aria-current', 'true');
-      else card.removeAttribute('aria-current');
-    });
-  }
-
-  // Клавиши и горизонтальный свайп меняют ту же позицию страницы.
-  function move(direction) {
-    const index = active + direction;
-    if (index < 0 || index > last) return;
-
-    const start = window.scrollY + section.getBoundingClientRect().top;
-    const step = (section.offsetHeight - track.offsetHeight) / last;
-    window.scrollTo({ top: start + index * step });
-  }
-
-  section.addEventListener('keydown', (event) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    move(event.key === 'ArrowRight' ? 1 : -1);
-  });
-
   let startX;
+  let startScroll;
+  let startIndex;
+
+  // Позиция прокрутки, при которой карточка стоит по центру.
+  const center = (card) =>
+    card.offsetLeft +
+    card.offsetWidth / 2 -
+    track.offsetLeft -
+    track.clientWidth / 2;
+  const nearest = () =>
+    cards.reduce(
+      (best, card, i) =>
+        Math.abs(center(card) - track.scrollLeft) <
+        Math.abs(center(cards[best]) - track.scrollLeft)
+          ? i
+          : best,
+      0
+    );
+
   track.addEventListener('pointerdown', (event) => {
-    if (!event.isPrimary || event.button !== 0) return;
+    // Телефоны и планшеты используют обычную прокрутку браузера.
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    if (track.scrollWidth <= track.clientWidth) return;
     startX = event.clientX;
+    startScroll = track.scrollLeft;
+    startIndex = nearest();
+    track.classList.add('dragging');
     track.setPointerCapture(event.pointerId);
   });
 
-  track.addEventListener('pointerup', (event) => {
+  track.addEventListener('pointermove', (event) => {
     if (!track.hasPointerCapture(event.pointerId)) return;
-    const delta = startX - event.clientX;
-    if (Math.abs(delta) > 40) move(Math.sign(delta));
+    track.scrollLeft = startScroll - (event.clientX - startX);
   });
 
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', resize);
-  document.fonts.ready.then(resize);
-  resize();
-}
-
-document.querySelectorAll('.strip').forEach(initCarousel);
+  function release(event) {
+    if (!track.classList.contains('dragging')) return;
+    const delta = startX - event.clientX;
+    let index = nearest();
+    // Даже короткое движение переводит к соседней карточке.
+    if (index === startIndex && Math.abs(delta) > 40) index += Math.sign(delta);
+    index = Math.max(0, Math.min(cards.length - 1, index));
+    track.scrollTo({ left: center(cards[index]), behavior: 'smooth' });
+    setTimeout(() => track.classList.remove('dragging'), 500);
+  }
+  track.addEventListener('pointerup', release);
+  track.addEventListener('pointercancel', release);
+});
 
 // Линия выемок следует за высотой заголовка или описания тарифа.
-const seams = new ResizeObserver(entries => {
+const seams = new ResizeObserver((entries) => {
   for (const { target } of entries) {
     const card = target.parentElement;
-    card.style.setProperty('--seam', target.offsetTop + target.offsetHeight + 'px');
+    card.style.setProperty(
+      '--seam',
+      target.offsetTop + target.offsetHeight + 'px'
+    );
   }
 });
-document.querySelectorAll('.ticket h3, .plan p, .plan h3').forEach(element => {
-  seams.observe(element);
-});
+document
+  .querySelectorAll('.ticket h3, .plan p, .plan h3')
+  .forEach((element) => {
+    seams.observe(element);
+  });
 
-// На карте одновременно открыта только одна подпись.
-const callouts = document.querySelectorAll('.callout');
+// Карта мастерской: одновременно открыта только одна плашка.
+// На каком расстоянии от центра кружочка (в пикселях) открывается плашка.
+const DOT_RADIUS_PX = 90;
+
+const workshop = document.querySelector('.workshop');
+const callouts = [...document.querySelectorAll('.callout')];
+const desktop = matchMedia('(min-width: 961px)');
+
 function showStation(active) {
+  // Если точка в правой части карты, плашка открывается влево.
+  if (active) {
+    const map = workshop.getBoundingClientRect();
+    const point = active.getBoundingClientRect();
+    active.classList.toggle('flip', point.left - map.left > map.width * 0.65);
+  }
   for (const item of callouts) {
     const open = item === active;
-    item.querySelector('button').setAttribute('aria-expanded', String(open));
-    item.querySelector('p').hidden = !open;
+    item.classList.toggle('is-open', open);
+    item.querySelector('.dot').setAttribute('aria-expanded', String(open));
   }
 }
-for (const item of callouts) {
-  const button = item.querySelector('button');
-  item.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') showStation(item);
-  });
-  item.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse') showStation(null);
-  });
-  button.addEventListener('click', event => {
-    if (event.pointerType === 'mouse') return showStation(item);
-    showStation(item.querySelector('p').hidden ? item : null);
-  });
-  button.addEventListener('blur', () => {
-    if (!item.matches(':hover')) showStation(null);
+
+// Курсор над плашкой или на линии к ней: не закрываем, чтобы можно было читать.
+function overCard(item, x, y) {
+  const point = item.getBoundingClientRect();
+  const card = item.querySelector('.card').getBoundingClientRect();
+  return (
+    x >= Math.min(card.left, point.left) &&
+    x <= Math.max(card.right, point.left) &&
+    y >= card.top &&
+    y <= card.bottom
+  );
+}
+
+if (workshop) {
+  window.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' || !desktop.matches) return;
+    const { clientX: x, clientY: y } = event;
+    const current = callouts.find((item) => item.classList.contains('is-open'));
+    if (current && overCard(current, x, y)) return;
+
+    let nearest = null;
+    let best = DOT_RADIUS_PX;
+    for (const item of callouts) {
+      const point = item.getBoundingClientRect();
+      const distance = Math.hypot(x - point.left, y - point.top);
+      if (distance <= best) {
+        nearest = item;
+        best = distance;
+      }
+    }
+    if (nearest !== (current || null)) showStation(nearest);
   });
 }
-document.addEventListener('pointerdown', event => {
+
+for (const item of callouts) {
+  const dot = item.querySelector('.dot');
+  // Нажатие на телефоне и переход клавишей Tab.
+  dot.addEventListener('click', (event) => {
+    const open = item.classList.contains('is-open');
+    showStation(
+      open && event.pointerType !== 'mouse' && !desktop.matches ? null : item
+    );
+  });
+  dot.addEventListener('focus', () => {
+    if (dot.matches(':focus-visible')) showStation(item);
+  });
+  dot.addEventListener('blur', () => {
+    if (desktop.matches && !item.matches(':hover')) showStation(null);
+  });
+  item
+    .querySelector('.close')
+    .addEventListener('click', () => showStation(null));
+}
+document.addEventListener('pointerdown', (event) => {
   if (!event.target.closest('.callout')) showStation(null);
 });
-document.addEventListener('keydown', event => {
+document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') showStation(null);
 });
+desktop.addEventListener('change', () => showStation(null));
 
 // Мобильное меню закрывается после перехода, по Escape и клику снаружи.
 const header = document.querySelector('header');
@@ -267,18 +295,52 @@ burger.addEventListener('click', () => {
   burger.setAttribute('aria-expanded', String(!open));
 });
 
-document.addEventListener('click', event => {
-  if (!header.contains(event.target) || event.target.closest('header a')) closeMenu();
+document.addEventListener('click', (event) => {
+  if (!header.contains(event.target) || event.target.closest('header a'))
+    closeMenu();
 });
 
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') {
+document.addEventListener('keydown', (event) => {
+  if (
+    event.key === 'Escape' &&
+    burger.getAttribute('aria-expanded') === 'true'
+  ) {
     closeMenu();
     burger.focus();
   }
 });
 
-header.addEventListener('focusout', event => {
+header.addEventListener('focusout', (event) => {
   if (!header.contains(event.relatedTarget)) closeMenu();
 });
 matchMedia('(min-width: 961px)').addEventListener('change', closeMenu);
+
+// Меню прячется при листании вниз и возвращается, когда снова нужно.
+const MENU_THRESHOLD = 8; // Мелкие подрагивания прокрутки не учитываем
+let lastScroll = window.scrollY;
+
+function showMenu(visible) {
+  header.classList.toggle('is-hidden', !visible);
+}
+
+window.addEventListener(
+  'scroll',
+  () => {
+    const y = Math.max(0, window.scrollY);
+    if (Math.abs(y - lastScroll) < MENU_THRESHOLD) return;
+
+    const busy =
+      burger.getAttribute('aria-expanded') === 'true' ||
+      header.querySelector(':focus-visible');
+    // У начала страницы и при прокрутке вверх меню видно.
+    showMenu(busy || y < lastScroll || y < header.offsetHeight * 2);
+    lastScroll = y;
+  },
+  { passive: true }
+);
+
+// Мышь у верхнего края или переход клавишей Tab тоже открывают меню.
+window.addEventListener('pointermove', (event) => {
+  if (event.pointerType === 'mouse' && event.clientY < 40) showMenu(true);
+});
+header.addEventListener('focusin', () => showMenu(true));

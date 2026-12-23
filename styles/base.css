@@ -14,6 +14,7 @@
 :root {
   --paper: #ededed;
   --ink: #afafaf;
+  --hover: #d3d3d3;
   --display: Sexsmith, Georgia, serif;
   --body: 'TT Commons Pro Edu Variable', Arial, sans-serif;
   /* В исходном фрейме шириной 1920 px один rem равен 10 px. */
@@ -39,6 +40,8 @@ blockquote {
   margin: 0;
 }
 body {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   max-width: 1920px;
   margin: auto;
   background: var(--paper);
@@ -50,12 +53,17 @@ a {
   color: inherit;
   text-decoration: none;
 }
-a:hover,
 a:focus-visible {
-  color: #806876;
+  color: var(--hover);
+}
+/* Наведение только там, где есть курсор: на телефоне цвет не «залипает». */
+@media (hover: hover) {
+  a:hover {
+    color: var(--hover);
+  }
 }
 :focus-visible {
-  outline: 2px solid #956281;
+  outline: 2px solid var(--hover);
   outline-offset: 3px;
 }
 img {
@@ -179,28 +187,26 @@ html:has(.splash[open]) {
 .notch {
   d: var(
     --notch,
-    path('M-18 0 C-13 0 -9 3 -9 8 S-5 16 0 16 S9 13 9 8 S13 0 18 0')
+    path(
+      'M-18 0 C-14 0 -10 0 -10 0 C-10 5.5 -5.5 10 0 10 C5.5 10 10 5.5 10 0 C10 0 14 0 18 0'
+    )
   );
   transition: d 0.32s ease-in-out;
 }
-.cta:is(:hover, :focus-visible) {
-  color: #806876;
-  --notch: path('M-18 0 C-13 0 -9 0 -9 0 S-5 0 0 0 S9 0 9 0 S13 0 18 0');
+.cta:focus-visible {
+  color: var(--hover);
+  --notch: path(
+    'M-18 0 C-14 0 -10 0 -10 0 C-10 0 -5.5 0 0 0 C5.5 0 10 0 10 0 C10 0 14 0 18 0'
+  );
 }
-@supports not (d: path('M0 0')) {
-  .cta svg {
-    display: none;
-  }
-  .cta {
-    background: url('../img/shapes/button.svg') center / 100% 100% no-repeat;
-  }
-  .cta:is(:hover, :focus-visible) {
-    background: none;
-    border-radius: 0.32em;
-    box-shadow: inset 0 0 0 0.04em currentColor;
+@media (hover: hover) {
+  .cta:hover {
+    color: var(--hover);
+    --notch: path(
+      'M-18 0 C-14 0 -10 0 -10 0 C-10 0 -5.5 0 0 0 C5.5 0 10 0 10 0 C10 0 14 0 18 0'
+    );
   }
 }
-
 /* Общая карточка для сценариев и сообщества. */
 .ticket {
   display: flex;
@@ -214,8 +220,6 @@ html:has(.splash[open]) {
 }
 .ticket-copy {
   display: grid;
-  flex: 1;
-  align-content: center;
   padding: 2rem 2.8rem;
   font-size: 2.5rem;
   line-height: 1.05;
@@ -229,66 +233,6 @@ html:has(.splash[open]) {
   content: '– ';
 }
 
-/* Без JS карточки остаются доступными в горизонтальной ленте. */
-.strip {
-  overflow-x: auto;
-}
-.track {
-  display: flex;
-  gap: var(--gap);
-  align-items: center;
-  user-select: none;
-}
-.track > * {
-  flex: none;
-}
-.track img {
-  pointer-events: none;
-}
-
-/* Дополнительная высота секции задаёт путь прокрутки между карточками. */
-.strip.is-ready {
-  --step: clamp(240px, 42svh, 520px);
-  height: calc(100svh + var(--last) * var(--step));
-  overflow: clip;
-}
-.is-ready .track {
-  position: sticky;
-  top: 0;
-  display: grid;
-  place-items: center;
-  height: 100svh;
-  grid-template: 100% / 100%;
-  touch-action: pan-y pinch-zoom;
-  cursor: grab;
-}
-.is-ready .track:active {
-  cursor: grabbing;
-}
-.is-ready .track > * {
-  grid-area: 1 / 1;
-  zoom: var(--fit, 1);
-  transform: translateX(calc(var(--offset) * (100% + var(--gap)))) scale(0.9);
-}
-.reviews.is-ready .track > :not([aria-current]) { filter: blur(2px); }
-.is-ready .track > [aria-current] {
-  transform: none;
-  filter: none;
-}
-.is-ready:focus-visible {
-  outline: none;
-}
-.is-ready:focus-visible [aria-current] {
-  outline: 2px solid #956281;
-  outline-offset: 6px;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .is-ready .track > * {
-    transition:
-      transform 0.42s ease,
-      filter 0.35s ease;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   :root:focus-within {
     scroll-behavior: auto;
